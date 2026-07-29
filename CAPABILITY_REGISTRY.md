@@ -75,8 +75,9 @@ not govern — a capability that acts only on this project's own files inside th
 project root and cannot publish, send, spend, deploy, or reach an external system.
 Recording `DISABLED` for `Read` would be false, because `Read` is in active use;
 recording it on the ladder at all would be a category error. This sentinel is a
-**drafting choice by the Skill Auditor** and is flagged for the Phase 02 Owner's
-acceptance or replacement — see the handoff's "Open questions".
+drafting choice by the Skill Auditor that the Phase 02 Owner **accepted during integration**
+and recorded as `D-038`. *(Corrected 2026-07-29 per Independent Reviewer finding — this
+sentence still awaited an acceptance that had already been given.)*
 
 ### Axis 2 — `Class`: implementation class (`CLAUDE.md` §3)
 
@@ -99,8 +100,11 @@ fail-closed choice, stated so it is not mistaken for a finding.
 
 ### Axis 3 — `Disposition`: use disposition (introduced by this document)
 
-**This vocabulary is new. It is `PROPOSED` by the Skill Auditor and requires the
-Phase 02 Owner's acceptance before any other document relies on it.**
+**This vocabulary was new when drafted and is now ADOPTED as `D-037`.** It was proposed by
+the Skill Auditor and accepted by the Phase 02 Owner during integration. Other documents may
+rely on it. *(Corrected 2026-07-29 per Independent Reviewer finding: this paragraph still said
+`PROPOSED` and "requires the Phase 02 Owner's acceptance" after that acceptance had been given
+and recorded — the specialist had flagged a two-location defect and only the header was fixed.)*
 
 | Token | Meaning |
 |---|---|
@@ -452,8 +456,8 @@ authoritative** and the count is a defect to be corrected.
 
 | Ladder | Rows |
 |---|---|
-| DISABLED | 87 |
-| NOT_PRODUCTION_FACING | 54 |
+| DISABLED | 86 |
+| NOT_PRODUCTION_FACING | 55 |
 | Any other stage | 0 |
 
 **No capability in this inventory is at any ladder stage above `DISABLED`.** That
@@ -463,8 +467,8 @@ achievement.
 A row is a grouping, not a tool: 141 rows cover several hundred individual tools
 and skills. The exclusion list Phase 02 must produce is the 69 `IRRELEVANT` rows;
 the prohibition list is the 86 `PROHIBITED` rows. The two overlap heavily and are
-not the same list — **22 rows are prohibited today *and* plausibly relevant to a
-later phase**: `C-031`, `C-038`, `C-041`, `C-045`, `C-047`, `C-057`, `C-058`,
+not the same list — **23 rows are prohibited today *and* plausibly relevant to a
+later phase**: **`C-009`**, `C-031`, `C-038`, `C-041`, `C-045`, `C-047`, `C-057`, `C-058`,
 `C-059`, `C-060`, `C-064`, `C-066`, `C-067`, `C-068`, `C-069`, `C-071`, `C-112`,
 `C-113`, `C-114`, `C-119`, `C-125`, `C-126`, `C-132`. That set is where
 `CONNECTOR_ACTIVATION_PLAN.md` has real work to do; the 69 `IRRELEVANT` rows need

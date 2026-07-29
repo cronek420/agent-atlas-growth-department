@@ -1,7 +1,7 @@
 # Custom Skill Backlog
 
 **Owner of this file:** Agent Architecture Specialist (Phase 02 specialist, second pass), run `phase-02-2026-07-29-a`.
-**Status:** **DRAFT for the Phase 02 Owner to integrate.** Not yet an integrated deliverable.
+**Status:** **INTEGRATED.** Phase 02 deliverable of record, accepted by the Phase 02 Owner 2026-07-29. *(Corrected 2026-07-29 per Independent Reviewer finding — this file self-declared as "not yet an integrated deliverable" while being one of the six deliverables the gate report certified.)*
 
 **Two inputs, joined here:**
 

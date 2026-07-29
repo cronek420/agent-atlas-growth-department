@@ -351,7 +351,7 @@ As of 2026-07-29:
   `Q-004` is still the only `BLOCKED` item. `Q-014` — who owns the
   scheduled-execution host — is the most urgent, because leaving it open silently
   reverses the owner-confirmed `D-019a`.
-- **Risks: 23** (`R-01`–`R-23`). Phase 02 added the Capability-Surface category
+- **Risks: 24** (`R-01`–`R-24`). Phase 02 added the Capability-Surface category
   `R-20`–`R-23`, all `OPEN`.
 - **Prerequisite gate:** Phase 01 — `PASS`, recorded by the Project Owner
   2026-07-29, no conditions. Evidence: `agent_runs/phase-01/PHASE_GATE_REPORT.md`.

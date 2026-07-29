@@ -33,7 +33,7 @@ The phase objective permits installing: *"Inspect, classify, install, **or speci
 | Capabilities to add in Phase 02 | **None** |
 | Capabilities to authorize in Phase 02 | **None.** Authorization is a separate act with its own gate — see `CONNECTOR_ACTIVATION_PLAN.md` |
 | Capabilities to remove in Phase 02 | **None** — see §5. Removal is an owner action on machine-local state, and this project does not own that state |
-| Capabilities recorded as prohibited | 83 of 141 registry rows, each citing the rule that prohibits it |
+| Capabilities recorded as prohibited | 86 of 141 registry rows, each citing the rule that prohibits it |
 
 The smallest safe set is the set already in use. That is a real finding, not an evasion: a documentation-and-policy phase followed by a policy phase does not need new tooling, and the honest answer to "what should we install" is sometimes "nothing yet."
 
@@ -103,7 +103,7 @@ Seven are specified with full contracts in `CUSTOM_SKILL_BACKLOG.md`, each owned
 
 ## 5. What this plan deliberately does not do: remove anything
 
-The registry marks 83 rows `PROHIBITED` and 69 `IRRELEVANT`. A natural next thought is "uninstall the irrelevant ones." This plan does not recommend that, for three reasons — and it is worth being explicit, because the omission would otherwise look like an oversight.
+The registry marks 86 rows `PROHIBITED` and 69 `IRRELEVANT`. A natural next thought is "uninstall the irrelevant ones." This plan does not recommend that, for three reasons — and it is worth being explicit, because the omission would otherwise look like an oversight.
 
 1. **This project does not own that state.** Plugins and connectors are machine-local and user-profile-scoped, outside the project root, which `docs/PROJECT_BOUNDARIES.md` §1 places out of bounds. The operator may use these capabilities for entirely unrelated work.
 2. **Prohibition is the control, not absence.** `PROHIBITED` in the registry plus the rules in `SKILL_SECURITY_POLICY.md` is what governs this project's behaviour. Uninstalling would be a stronger control, but it is the operator's call about their own machine.
@@ -120,14 +120,26 @@ The registry marks 83 rows `PROHIBITED` and 69 `IRRELEVANT`. A natural next thou
 The phase's entire footprint is Markdown inside the repository, which makes rollback a single revert:
 
 ```bash
-git revert --no-commit <phase-02-commit-range> && git commit -m "Revert Phase 02"
+git revert --no-commit 564e5e3 && git commit -m "Revert Phase 02 deliverables"
 ```
+
+**Revert only `564e5e3`.** Do **not** revert the whole branch range. `0ccddce` records
+`D-040`, which the **owner** stated, and `f583bdd` records the **owner's gate decision**.
+Those are owner artifacts, not phase work, and a range revert would silently delete both.
+*(The command previously read `<phase-02-commit-range>` — an unfilled placeholder that
+would not run, over a range that should not be reverted. Corrected 2026-07-29 per
+Independent Reviewer finding.)*
 
 To discard the work before it is merged, delete the branch:
 
 ```bash
-git branch -D claude/phase-02-capability-registry-c04753
+git checkout main && git branch -D claude/phase-02-capability-registry-c04753
 ```
+
+`git branch -D` fails on the branch you are standing on, so the checkout is required, not
+optional. If the branch has been pushed, also `git push origin --delete
+claude/phase-02-capability-registry-c04753`. **Note that `main` currently contains none of
+Phase 02** — see the merge warning below.
 
 **What a revert would restore, and what it would lose.** It restores a repository with no `CAPABILITY_REGISTRY.md` — the state `D-027` describes. It loses the record that the observed capability surface includes credential-free paths to external systems. That record is the phase's actual product; the file list is incidental. Anyone reverting should re-read `agent_runs/phase-02/PHASE_GATE_REPORT.md` first, since the findings survive the files.
 

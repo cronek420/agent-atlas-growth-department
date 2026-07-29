@@ -6,7 +6,8 @@
 - **Run ID:** `phase-02-2026-07-29-a`
 - **Date:** 2026-07-29
 - **Phase owner:** Atlas Orchestrator (Phase 02)
-- **Independent reviewer:** ❌ **ASSIGNED BUT DID NOT COMPLETE** — see §"Independent review" and `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`
+- **Independent reviewer:** ✅ **COMPLETED on a second attempt, 2026-07-29** — `agent_runs/phase-02/REVIEW_REPORT.md`. 21 findings (1 Critical, 8 High, 8 Medium, 4 Low); independent rubric **3.75**, which **fails** two `D-028` thresholds; recommendation CONDITIONAL PASS. The first attempt terminated on an account spend limit (`F-02-12`). See §"Independent review outcome". **This report's original claims are left standing and corrected in place, not rewritten** — the audit trail should show what was claimed and what review found
+- **⚠️ MERGE WARNING (reviewer's Critical finding):** at the time of review, `main` and `origin/main` were at `de2c16c`, where `CURRENT_PHASE.md` says *"NOT STARTED"*, `CAPABILITY_REGISTRY.md` does not exist, and the owner's gate decision is absent. **Any session opened on `main` loads a `CLAUDE.md` stating Phase 02 never happened** — which is exactly what happened to the reviewer's own session. PR #1 must be merged — see §"Independent review" and `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`
 - **Git branch:** `claude/phase-02-capability-registry-c04753` (worktree)
 - **Baseline commit at phase start:** `de2c16c`
 - **Committed:** `564e5e3` (26 files, +6875/-219), pushed to the private remote; PR #1 open against `main`
@@ -378,8 +379,11 @@ as provisional pending review.
 | User usability | 4 | Beginner-step owner verification procedures; exact next actions; `CURRENT_PHASE.md` states what is waiting on the owner and why |
 | Portability | 4 | Demand model vendor-neutral by construction; standard vocabularies. **Capped: the registry is machine-local by nature, and says so (`D-039`)** |
 
-**Average: 4.42** (53/12). No category below 3. **Permissions 5, Testing 4, Failure
-handling 4** — the elevated bar under `D-028` is met.
+**Owner self-score average: 4.42** (53/12).
+
+> **❗ SUPERSEDED BY INDEPENDENT REVIEW.** The reviewer scored **3.75** (45/12) and found the self-score **inflated by 0.67** — concentrated in Outputs (5→3), Determinism (4→3) and Testing (4→3) — while agreeing exactly with four categories and crediting the self-score as honestly framed. **At 3.75 the rubric FAILS two `D-028` thresholds: average ≥ 4, and Testing ≥ 4 (scored 3).** Permissions 4 and Failure handling 4 pass; nothing is below 3.
+>
+> **The checklist line "Quality rubric passes" is therefore NOT met**, and this report's earlier claim that it was is withdrawn. Remediation has been applied to the specific causes — `tools/` now exists with all three checkers, documented red mutations, and honest scope limits (`F-02-14`); five wrong counts corrected; two deliverables' stale DRAFT headers corrected. **Whether that lifts the score is the reviewer's call, not mine.** Re-scoring my own work upward after being told my score was inflated is precisely the move the finding warns against, so the failing score stands on the record until an independent re-score replaces it.
 
 **A critical unsupported integration automatically fails the phase.** There is none:
 nothing was integrated, and every capability that would require one is recorded as
@@ -408,14 +412,26 @@ external system was contacted.
 Revert the phase:
 
 ```bash
-git revert --no-commit <phase-02-commit-range> && git commit -m "Revert Phase 02"
+git revert --no-commit 564e5e3 && git commit -m "Revert Phase 02 deliverables"
 ```
+
+**Revert only `564e5e3`.** Do **not** revert the whole branch range. `0ccddce` records
+`D-040`, which the **owner** stated, and `f583bdd` records the **owner's gate decision**.
+Those are owner artifacts, not phase work, and a range revert would silently delete both.
+*(The command previously read `<phase-02-commit-range>` — an unfilled placeholder that
+would not run, over a range that should not be reverted. Corrected 2026-07-29 per
+Independent Reviewer finding.)*
 
 Discard before merge:
 
 ```bash
-git branch -D claude/phase-02-capability-registry-c04753
+git checkout main && git branch -D claude/phase-02-capability-registry-c04753
 ```
+
+`git branch -D` fails on the branch you are standing on, so the checkout is required, not
+optional. If the branch has been pushed, also `git push origin --delete
+claude/phase-02-capability-registry-c04753`. **Note that `main` currently contains none of
+Phase 02** — see the merge warning below.
 
 **What a revert loses:** not the file list, but the record that the observed
 capability surface contains credential-free paths to external systems. Anyone

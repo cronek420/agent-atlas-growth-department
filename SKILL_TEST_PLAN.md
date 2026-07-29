@@ -1,7 +1,7 @@
 # Skill Test Plan
 
 **Owner of this file:** Agent Architecture Specialist (Phase 02 specialist, second pass), run `phase-02-2026-07-29-a`.
-**Status:** **DRAFT for the Phase 02 Owner to integrate.** Not yet an integrated deliverable.
+**Status:** **INTEGRATED.** Phase 02 deliverable of record, accepted by the Phase 02 Owner 2026-07-29. *(Corrected 2026-07-29 per Independent Reviewer finding — see `CUSTOM_SKILL_BACKLOG.md`; the same defect appeared in both files.)*
 
 **Companion to `CUSTOM_SKILL_BACKLOG.md`.** That file holds the contracts; this
 file holds the tests that would prove them. Together they carry two of Phase 02's

@@ -4,6 +4,38 @@ Running log of material findings across phases. Newest phase first.
 
 ## Phase 02 — Capability Registry and Skill Foundation (2026-07-29)
 
+### F-02-13 — The review ran on the second attempt and found 21 defects, including one the phase never looked for
+**The gate condition is discharged. It was worth the cost, and it vindicates `D-006` a third time.**
+
+The Independent Reviewer completed on a retry — one agent, no competing specialists, a tiered reading list, and an explicit instruction to ship a narrowed report rather than nothing. It returned **21 findings: 1 Critical, 8 High, 8 Medium, 4 Low**, scored the rubric at **3.75** against the owner's self-score of **4.42**, and recommended CONDITIONAL PASS.
+
+**Its rubric verdict on my self-score: inflated by 0.67, but honestly framed.** The gap sits in Outputs (5→3), Determinism (4→3), and Testing (4→3). It agreed exactly with four of my scores and credited me for flagging my own rubric as the report's weakest evidence and for taking unprompted deductions. **Testing 3 fails the `D-028` floor of 4**, and the reason is `F-02-14` below.
+
+**The Critical finding is the one that matters, and no mechanical check I wrote could ever have caught it: the entire phase existed only on an unmerged branch.** `main` and `origin/main` sat at `de2c16c`, where `CURRENT_PHASE.md` reads *"NOT STARTED — awaiting the owner to paste the Phase 02 prompt"*, `CAPABILITY_REGISTRY.md` does not exist, and the owner's own gate decision is absent. **Observed live harm, not hypothetical:** the `CLAUDE.md` loaded into the reviewer's own session was the pre-Phase-02 version, telling it Phase 02 had not started and the GitHub remote was "planned but not created." My gate report told the owner to "commit and push" and never said `main` was three commits behind a directly contradictory authoritative state.
+
+**Why I missed it.** Every check I built asks *"is this file internally correct?"* Not one asks *"is this file the version anyone else will read?"* I validated the worktree exhaustively and never once compared it against `main`. `CURRENT_PHASE.md` declares itself authoritative over `CLAUDE.md` §13 — and on `main` it authoritatively said the phase had not begun.
+
+**Transferable lesson — add a branch-divergence check to every phase:** before the gate report, compare the working branch against `main` and state plainly what a reader of `main` would believe. A phase that is correct only on a branch nobody has merged is, from every other session's point of view, a phase that did not happen.
+
+**Two other confirmed classes:**
+- **A specialist named a two-location defect; I fixed one location and reported it closed.** `SKILL_SECURITY_POLICY.md` §10 flagged both the registry's DRAFT header *and* its Axis 3 "`PROPOSED`, requires acceptance" text. I fixed the header only. The same defect then turned out to sit in two further files: `CUSTOM_SKILL_BACKLOG.md` and `SKILL_TEST_PLAN.md` both still read *"DRAFT… Not yet an integrated deliverable"* — **two of six deliverables of record self-declaring as non-deliverables.** Separately, four of eight §10 recommendations were neither adopted nor rejected while my gate report showed all 11 specialist findings ✅. **Reading a finding is not the same as closing it, and "addressed" must mean every instance, not the first one.**
+- **Five wrong hand-maintained counts, one security-material.** §G's ladder table said 87/54 against an actual 86/55; §G's "22 rows prohibited *and* relevant" was 23, and **the omitted row was `C-009` (`Artifact`) — the credential-free publish path that is this phase's own headline finding**, left out of the very set §G says drives connector-activation work. My own `SKILL_INSTALLATION_PLAN.md` still said 83 `PROHIBITED` in two places, and `CLAUDE.md` §13 still said 23 risks in the same commit whose message claimed propagation to §13. All corrected. This is the third count error in the phase and the direct argument for `D-040` clause 6: **derive, don't copy.**
+
+**What the reviewer verified as correct, which matters as much as the defects:** `F-01-08` did **not** recur — it checked `git show 564e5e3:…GATE_REPORT.md` and confirmed the file said "uncommitted" at commit time, with the completion line added afterwards. No fabricated owner attribution anywhere. `D-040`'s agent-drafted / owner-adopted provenance is volunteered in three independent places. It independently corroborated my evidence inventory against its own session's harness disclosure — the 23 auth-required servers, 13 subagent types, 22 ungrouped skills, and the Bright Data quote all matched exactly. Both boundary amendments **add prohibition and grant nothing**, though §3's rewrite is a restructuring performed under a narrowing licence, so owner ratification is genuinely outstanding. `SKILL_SECURITY_POLICY.md` does not pre-empt Phase 03. Pass conditions 2 and 4 verified mechanically with zero omissions.
+
+**Declared scope limits, which the reviewer volunteered rather than concealed:** `CONNECTOR_ACTIVATION_PLAN.md` was not read at all; `PROVENANCE_ASSESSMENT.md` and the five handoffs were grepped rather than read; the rubric document itself was not re-read. **A partial review honest about its boundaries closed this condition; a silent complete one would not have.**
+
+### F-02-14 — Checks in a scratchpad are not verification, and mine certified a file containing three wrong numbers
+All ten of Phase 02's mechanical checks ran from a **session scratchpad that no longer exists.** No `tools/` directory, no script in any diff. So every "verified" result in the gate report was, at the moment of reporting, **unreproducible** — the commands were recorded but nothing anyone could run remained. That is the direct reason Testing scored 3 against a floor of 4.
+
+It was also waste. Phase 01 built equivalent checks, discarded them, and Phase 02 rebuilt them — **reproducing two of Phase 01's own documented false positives in the process.**
+
+**The sharper half of this finding is a limitation of the checks themselves.** `regcheck.py` certified "0 non-conforming" on a registry that contained three wrong hand-maintained numbers. It was not wrong: it verifies that status *tokens* are well-formed. **Vocabulary conformance is not arithmetic conformance**, and I reported a green from one as though it covered the other.
+
+Remediated: `tools/` now exists with all three scripts, a documented red mutation for each, and each script's limitations stated — including the one above, so no future phase reads a token check as a number check.
+
+**Transferable lesson:** a check is only verification if it (a) survives the session, (b) has been shown to go red, and (c) is scoped honestly to what it actually proves. Mine met (b) and failed (a) and (c).
+
 ### F-02-12 — The independent review did not run, and no workaround was available that was not also a violation
 **This is why Phase 02 cannot recommend an unconditional PASS.**
 

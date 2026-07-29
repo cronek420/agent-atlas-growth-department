@@ -3,7 +3,7 @@
 **Phase number:** 02
 **Phase name:** Capability Registry and Skill Foundation
 **Status:** ✅ **GATE DECISION RECORDED — CONDITIONAL PASS** (Project Owner, 2026-07-29)
-**Outstanding condition:** independent review of Phase 02 (see below) — **still open**
+**Outstanding condition:** independent review — ✅ **DISCHARGED 2026-07-29** (`agent_runs/phase-02/REVIEW_REPORT.md`). **`R-24` stays OPEN** until its 21 findings are addressed or explicitly accepted, and until PR #1 is merged — the reviewer's Critical finding is that `main` still carries none of Phase 02
 **Last updated:** 2026-07-29
 
 ---
@@ -12,11 +12,15 @@
 
 **Recorded by the Project Owner on 2026-07-29.** The owner was shown a CONDITIONAL PASS recommendation and recorded a CONDITIONAL PASS, accepting it.
 
-**The one named condition — still outstanding:**
+**The one named condition:**
 
 > **An independent review of Phase 02 must be completed by a party that authored no Phase 02 work (`D-006` / Architecture Rule 6), and its findings addressed or explicitly accepted.**
 
-`agent_runs/phase-02/REVIEW_REPORT.md` **does not exist.** The reviewer was assigned and terminated on an account monthly spend limit (`findings.md` `F-02-12`).
+**✅ The review is done.** `agent_runs/phase-02/REVIEW_REPORT.md` exists. The first attempt terminated on an account spend limit (`F-02-12`); a retry with one agent and no competing specialists completed and returned **21 findings (1 Critical, 8 High, 8 Medium, 4 Low)**, an independent rubric of **3.75** against the owner's self-score of 4.42, and a recommendation of CONDITIONAL PASS. Recorded as `F-02-13`/`F-02-14`.
+
+**⚠️ The Critical finding needs your action: `main` does not contain Phase 02.** At review time `main` and `origin/main` sat at `de2c16c`, where `CURRENT_PHASE.md` reads "NOT STARTED", `CAPABILITY_REGISTRY.md` does not exist, and your gate decision is absent. **Any session opened on `main` loads a `CLAUDE.md` saying Phase 02 never happened** — which is what happened to the reviewer's own session. **Merge PR #1.**
+
+**The rubric now FAILS threshold** at 3.75 (average ≥ 4 and Testing ≥ 4 both missed). Remediation has been applied to the named causes; re-scoring is the reviewer's call, not the phase owner's.
 
 **Phase 02's prerequisite obligation to Phase 03 is satisfied.** Phase 03's prerequisite is a PASS *or an approved CONDITIONAL PASS*, and this is an owner-approved CONDITIONAL PASS. Phase 03 may be started by the owner.
 
@@ -26,23 +30,11 @@
 
 This file is **authoritative** for phase state. Where `CLAUDE.md` §13 or `MASTER_PLAN.md` disagree with it, this file wins.
 
-> **No gate decision is recorded here, because none has been made.** The Phase 02 gate report *recommends*; the Project Owner *decides* (`CLAUDE.md` §7). Phase 01 pre-wrote a gate recommendation into this file before its reviewer had reported, and that was the phase's most serious defect (`findings.md` `F-01-08`). This file states only what has actually happened.
+> **A gate report recommends; the Project Owner decides** (`CLAUDE.md` §7). Phase 01 pre-wrote a gate recommendation into this file before its reviewer had reported — its most serious defect (`F-01-08`). Nothing here was written ahead of the event: the decision above was recorded only after the owner gave it, and the review outcome only after the report existed.
 
-## ⚠️ The independent review did not run — read this before deciding
+## The review's first attempt failed — kept for the record
 
-**`agent_runs/phase-02/REVIEW_REPORT.md` does not exist.** An Independent Reviewer was assigned and launched per `D-006`, and terminated early:
-
-```
-Agent terminated early due to an API error: You've hit your monthly spend limit
-```
-
-Classified `rate limit` under the phase prompt's failure taxonomy — an account-level monthly spend ceiling, not a defect in any Phase 02 artifact. Exactly one thing is missing: the review report. Nothing was left half-written.
-
-**All four workarounds were prohibited or dishonest**, and I took none of them: retrying hits the same monthly wall; raising the limit is **spending**, which is one of the nine gated categories with no spend authorized (`D-011`, `D-016`, `NG-001`) and is the clearest possible case of automating *through* a gate rather than within it; reviewing my own work violates `D-006`; and writing the report describing what a review would have found is fabricating evidence (`CLAUDE.md` §6) and is precisely the `F-01-08` defect.
-
-**Why this matters more than it might appear.** Every one of this project's three phases has the same pattern: the mechanical checks pass, the self-reports are clean, and the reviewer finds the real defects. In *this* phase, my own evidence file shipped with a forward reference and a wrong count — both caught by specialists, neither caught by any check I ran (`F-02-11`). Phase 02 is therefore unreviewed in exactly the place its own record shows defects live.
-
-Options and trade-offs: `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`. The reviewer's full brief is reproduced in `agent_runs/phase-02/PHASE_GATE_REPORT.md` so the identical review can be re-run without reconstructing it. Recorded as `findings.md` `F-02-12`.
+The first Independent Reviewer terminated on `You've hit your monthly spend limit`, classified `rate limit`, producing no report. No workaround was taken: retrying hit the same monthly wall; **raising the limit is spending**, a gated category with no spend authorized (`D-011`, `D-016`, `NG-001`) and the clearest case of automating *through* a gate; self-review violates `D-006`; and writing the report anyway would fabricate evidence (`F-01-08`). The owner then recorded a CONDITIONAL PASS naming the review as the open condition, and chose to close it before starting Phase 03. **A retry with one agent and no competing specialists succeeded** — see the decision section above. Recorded as `F-02-12`; the budgeting lesson is that review runs last and is therefore the step most exposed to an external constraint, so it must be funded first (`D-040` clause 3).
 
 ## Prerequisite gate
 
