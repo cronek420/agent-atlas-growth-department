@@ -297,8 +297,10 @@ believe it, not this.**
 
 As of 2026-07-28:
 
-- **Current phase:** 01 — Workspace, Repository, and Project Memory, `IN PROGRESS`
-  (run `phase-01-2026-07-28-a`, per `task_plan.md`).
+- **Current phase:** 01 — Workspace, Repository, and Project Memory,
+  `AWAITING GATE DECISION` (run `phase-01-2026-07-28-a`). Work complete,
+  independent review done, gate report written, recommending CONDITIONAL PASS.
+  **Phase 02 has not started.**
 - **Prerequisite gate:** Phase 00 — `PASS`, recorded by the Project Owner
   2026-07-28, no conditions. Evidence:
   `agent_runs/phase-00/PHASE_GATE_REPORT.md`.

@@ -8,7 +8,7 @@ Build a reliable, auditable marketing operations system for **Rough Draft Builde
 
 This package is a draft architecture and phased instruction set. It does not create production accounts, spend money, publish content, or deploy services without explicit approval.
 
-**As of 2026-07-28:** Phase 00 (Decision Lock and Scope Control) passed its gate. **Phase 01 (Workspace, Repository, and Project Memory) is in progress.** The project is now an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
+**As of 2026-07-29:** Phase 00 (Decision Lock and Scope Control) passed its gate. **Phase 01 (Workspace, Repository, and Project Memory) is complete and awaiting the owner's gate decision** — see `agent_runs/phase-01/PHASE_GATE_REPORT.md`. The project is now an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
 
 The repository is **local-only**. No GitHub remote exists yet — creating it is a Project Owner action (`D-030`, see [Git and the private remote](#git-and-the-private-remote)). Until then, a disk failure still loses everything.
 

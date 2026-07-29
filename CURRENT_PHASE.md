@@ -14,15 +14,19 @@ This file is **authoritative** for phase state. Where `CLAUDE.md` §13 or `MASTE
 
 ## Phase 01 gate
 
-**Recommendation: CONDITIONAL PASS.** See `agent_runs/phase-01/PHASE_GATE_REPORT.md` for the full evidence, rubric score, reviewer findings, and rollback path.
+**Recommendation: CONDITIONAL PASS.** Full evidence, rubric score, reviewer findings, and rollback path: `agent_runs/phase-01/PHASE_GATE_REPORT.md`.
 
 **The gate decision is yours to record.** Under Architecture Rule 7 / `D-007`, a gate report recommends; only the Project Owner decides. Silence is not consent.
 
-### The one condition
+**The independent reviewer returned FAIL** with 11 findings (3 BLOCKING, 4 MAJOR, 4 MINOR) and a rubric of 3.92. All 11 were addressed; post-remediation rubric is 4.25. The most serious finding was the phase owner's: `progress.md` and this file had asserted a completed review, rubric score, and gate report **before any of them existed**. That is recorded as `findings.md` F-01-08 rather than quietly repaired.
+
+### The conditions
 
 **`D-030` — create the private GitHub remote and push.** The repository is initialized locally with a full baseline commit, but **no remote exists**, so every file still lives on a single disk. `R-19` is reduced, not closed. Creating the remote is an outward-facing, account-level action reserved to you under `user-guide/USER_INSTRUCTIONS.md` "Human checkpoints" — no agent did it or will.
 
 Exact commands are in `README.md` § "Git and the private remote". The repository **must be private**.
+
+**Second condition — your call.** Decide whether you want an independent re-review of the remediation. The 11 findings were fixed and mechanically verified, but the fixes were not independently re-reviewed, and the worst of them was a false completion claim. Recommended, but weighed against your time budget (`D-019`).
 
 ## What Phase 01 produced
 
