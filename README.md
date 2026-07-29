@@ -175,23 +175,27 @@ $PSVersionTable.PSVersion
 
 If a command reports "is not recognized," that tool is not on `PATH`. `pwsh`, `gcloud`, and `docker` are expected to report this — that is the current, accepted state.
 
-### 3. Create your local `.env`
+### 3. Verify the secrets guard — **do not create `.env` yet**
 
-`.env.example` is the committed template. Copy it to `.env`, which is where real values would eventually live.
+**Do not run `Copy-Item .env.example .env` at this stage.** `.env.example` states plainly that no `.env` exists and that Phase 01 does not create one: creating it is a later-phase action that must not happen before a secrets-handling policy exists (`D-027`, `D-035`). No `SECURITY_POLICY.md` exists yet, so there is nothing to put in `.env` and no authority to put it there.
 
-```powershell
-Copy-Item .env.example .env
-```
+*(An earlier draft of this step instructed copying the file immediately, which contradicted `.env.example`. Corrected per Reviewer Finding F-05 — the setup guide must not tell you to do something another governing file forbids.)*
 
-**`.env` is git-ignored and must never be committed.** Verify the ignore rule is active at any time:
+What you **should** do now is confirm the guard works, so that when a credential eventually exists it cannot be committed:
 
 ```powershell
 git check-ignore -v .env
 ```
 
-That prints the `.gitignore` line doing the ignoring. If it prints nothing, stop and fix `.gitignore` before you put anything in `.env`.
+That prints the `.gitignore` line doing the ignoring — expect `.gitignore:27:.env`. **If it prints nothing, stop.** The ignore rule is not active and no credential may be introduced until it is.
 
-Leave every value blank for now. **No service is connected**, and per `D-027` a secrets-handling policy must exist before any credential is introduced. Copying the template is setup; filling it in is not yet authorized.
+Confirm the template itself is tracked, since it holds placeholder names only and belongs in version control:
+
+```powershell
+git ls-files .env.example
+```
+
+**When Phase 03 has produced `SECURITY_POLICY.md`**, creating `.env` becomes authorized. At that point the command is `Copy-Item .env.example .env`. Note what you would get: not a blank file, but ten variables carrying the literal marker `<obtain-from-owner-do-not-commit>` and eleven empty ones. Replace markers only for services actually in use; leave the rest untouched.
 
 ### 4. Confirm the repository state
 

@@ -100,7 +100,9 @@ inputs, evidence, or any statement you are about to rely on:
 
 **(b) Decision register enum** — the `Status` column in `DECISIONS.md` only:
 
-`APPROVED` · `INFERRED` · `PROPOSED` · `UNRESOLVED` · `BLOCKED` · `REJECTED` · `SUPERSEDED`
+`APPROVED` · `APPROVED_IMPL` · `INFERRED` · `PROPOSED` · `UNRESOLVED` · `BLOCKED` · `REJECTED` · `SUPERSEDED`
+
+**`APPROVED` vs `APPROVED_IMPL` — do not conflate these.** `APPROVED` means the Project Owner stated it, or a governing source document fixes it. `APPROVED_IMPL` means a *phase owner* made a reversible technical decision inside its delegated mandate — **nobody asked the owner**. Both are "decided", but only `APPROVED` carries owner authority. If you are filtering the register for what the owner committed to, filter `APPROVED` and exclude `APPROVED_IMPL`. Every `APPROVED_IMPL` row states its reversal cost.
 
 The mapping between the two axes is the table in `DECISIONS.md` §"Status
 vocabulary" — consult it rather than inventing an equivalence. `APPROVED` maps to
@@ -113,7 +115,8 @@ Rules:
   Rule 1. Qualifications go in the Decision or Rationale column.
 - `APPROVED`/`CONFIRMED` requires either a direct owner statement traceable to
   `INTAKE_RECORD.md`, or a governing source document. A plausible reading of what
-  the owner probably meant is `INFERRED`, not `CONFIRMED`.
+  the owner probably meant is `INFERRED`, not `CONFIRMED`. A phase owner's own
+  reversible technical choice is `APPROVED_IMPL`, never `APPROVED`.
 - Unknown stays `UNRESOLVED`. Unknown-and-externally-blocked stays `BLOCKED`.
 
 ---

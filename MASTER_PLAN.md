@@ -107,13 +107,23 @@ questions remain open; `Q-010` and `Q-011` were resolved by the owner 2026-07-28
 | **`Q-004`** | **Google Drive folder location and access** | **`BLOCKED` — the project's only blocked item** | **05, 15, 19** |
 | `Q-005` | Existing social account status | UNRESOLVED | 10, 11, 16 |
 | `Q-006` | Brand asset source location | UNRESOLVED | 07, 13 |
-| `Q-007` | Which Rough-Draft-Builders-Club files are approved fact sources | UNRESOLVED | 06 |
+| `Q-007` | Which Rough-Draft-Builders-Club files are approved fact sources | UNRESOLVED — **may block Phase 06's start, not just its content** (see note) | 06 |
 | `Q-008` | Backup approver / accept single-approver SPOF | UNRESOLVED | 03, 15, 21 |
 | `Q-009` | Data-privacy handling for lead/contact data | UNRESOLVED | 04, 17, 18 |
 
 **`Q-004` requires owner action before Phase 05 can execute** against a real
 Drive folder; design work for Phase 05 can proceed, folder creation cannot.
 **`Q-001` should be answered before Phase 09.**
+
+### `Q-007` may be closer to `BLOCKED` than its status suggests
+
+Raised by the Repository Architect (`HANDOFF_REPOSITORY_ARCHITECT.md`, Open Question 3) and carried forward here per Reviewer Finding F-10.
+
+Under the fail-closed reading adopted in `docs/PROJECT_BOUNDARIES.md` §2, the set of approved Rough-Draft-Builders-Club source files is **empty**, so the read pathway grants nothing in practice. Every Phase 06 deliverable — `COMPANY_PROFILE.md`, `PRODUCT_PROFILE.md`, `OFFER_CATALOG.md`, `APPROVED_CLAIMS.md`, `EVIDENCE_REGISTER.md` — is an assertion about RDBC, and **no alternative source is named anywhere in the plan.** Phase 06's own pass conditions forbid inventing product facts.
+
+So Phase 06 may have no authorized source set to work from at all. That is a stronger constraint than "unresolved question affecting content."
+
+**This is recorded, not decided.** `Q-007` remains `UNRESOLVED` rather than being promoted to `BLOCKED`, because promoting it is the Project Owner's call and Phase 06 is five gates away. The owner may also resolve it trivially by naming a file list. Flagged here so Phase 06 does not discover it at the start line.
 
 None of the nine block Phase 01. Two shape it defensively: `Q-007` (no approved
 RDBC source file, so the read pathway is documented as empty in practice) and
