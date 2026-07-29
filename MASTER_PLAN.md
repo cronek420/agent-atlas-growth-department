@@ -62,8 +62,8 @@ summarized tersely. Blocking questions are the open questions from
 | Phase | Name | Gate status | Key deliverables | Blocking open questions |
 |---|---|---|---|---|
 | 00 | Decision Lock and Scope Control | **PASS (owner, 2026-07-28)** | `DECISIONS.md`, `OPEN_QUESTIONS.md`, `SCOPE.md`, `NON_GOALS.md`, `RISK_REGISTER.md`, `ACCEPTANCE_CRITERIA.md`, `CURRENT_PHASE.md` | — |
-| 01 | Workspace, Repository, and Project Memory | **AWAITING GATE DECISION** (recommended CONDITIONAL PASS) | `CLAUDE.md`, `README.md`, `MASTER_PLAN.md`, `task_plan.md`, `findings.md`, `progress.md`, `DECISIONS.md`, `.gitignore`, `.env.example`, `docs/PROJECT_BOUNDARIES.md` | — |
-| 02 | Capability Registry and Skill Foundation | NOT STARTED | `CAPABILITY_REGISTRY.md`, `SKILL_INSTALLATION_PLAN.md`, `CONNECTOR_ACTIVATION_PLAN.md`, `CUSTOM_SKILL_BACKLOG.md`, `SKILL_SECURITY_POLICY.md`, `SKILL_TEST_PLAN.md` | — |
+| 01 | Workspace, Repository, and Project Memory | **PASS (owner, 2026-07-29)** | `CLAUDE.md`, `README.md`, `MASTER_PLAN.md`, `task_plan.md`, `findings.md`, `progress.md`, `DECISIONS.md`, `.gitignore`, `.env.example`, `docs/PROJECT_BOUNDARIES.md` | — |
+| 02 | Capability Registry and Skill Foundation | **NOT STARTED** — prerequisite satisfied | `CAPABILITY_REGISTRY.md`, `SKILL_INSTALLATION_PLAN.md`, `CONNECTOR_ACTIVATION_PLAN.md`, `CUSTOM_SKILL_BACKLOG.md`, `SKILL_SECURITY_POLICY.md`, `SKILL_TEST_PLAN.md` | — |
 | 03 | Governance, Security, Approval, and Autonomy Policies | NOT STARTED | `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`, `BUDGET_POLICY.md`, `PUBLISHING_POLICY.md`, `MESSAGING_POLICY.md`, `DATA_RETENTION_POLICY.md`, `AGENT_PERMISSION_MATRIX.md` | `Q-008` |
 | 04 | Data Contracts and State Model | NOT STARTED | `schemas/` — product, brand, content, campaign, approval, experiment, lead, alert; `architecture/STATE_MACHINE.md` | `Q-009` |
 | 05 | Google Drive Living-Document Control Center | NOT STARTED | `architecture/DRIVE_CONTROL_CENTER.md`, `templates/DRIVE_FOLDER_MAP.md`, `templates/SHEET_SCHEMAS.md`, `templates/DOC_TEMPLATES.md`, `schemas/managed-file.schema.json`, `runbooks/DRIVE_SYNC_RECOVERY.md` | **`Q-004` — `BLOCKED`** |

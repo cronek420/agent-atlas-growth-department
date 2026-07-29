@@ -247,7 +247,29 @@ Each `APPROVED_IMPL` row in `DECISIONS.md` states its own reversal cost. Summary
 
 ## Gate decision
 
-### Recommendation: **CONDITIONAL PASS**
+### ✅ PASS — RECORDED BY THE PROJECT OWNER, 2026-07-29
+
+**Owner's decision:** *"pass"* — Phase 01 passed, **no conditions attached.**
+
+The owner was shown the CONDITIONAL PASS recommendation below, its three stated reasons, and the Auditability downgrade reflecting three instances of this phase recording work as more complete than it was. The owner recorded an unconditional PASS. Under Architecture Rule 7 and `D-007` this is the owner's call, and it is recorded as given.
+
+**Gate is closed. Phase 02 is authorized to begin — but has not begun.** Starting it requires the owner to paste the Phase 02 prompt (`D-007`: no phase auto-starts the next).
+
+#### What passing did *not* do — carried forward as live items, not conditions
+
+The gate decision resolves the *phase*, not the underlying exposures. Three things remain true and are now tracked outside the gate:
+
+1. **`D-030` — the private remote still does not exist.** This is the one item that was a recommended condition and is now simply outstanding work. **`R-19` remains `OPEN`**, correctly, in `RISK_REGISTER.md`: all five commits live on a single disk, and a hardware failure still loses the entire project including its history. Passing the gate did not create a backup. Commands: `README.md` § "Git and the private remote".
+2. **The remediation was never independently re-reviewed.** The reviewer's FAIL findings and the later `F-01-09` gaps were fixed and verified by me, the same party that produced them. The owner accepted this.
+3. **The `F-01-09` structural gap is unassigned.** Nothing yet requires a phase to ask what its work made untrue in *prior* phases' files. Phase 05 (Drive) and Phase 16 (publishing) will hit this same hazard.
+
+None of these blocks Phase 02.
+
+---
+
+*The recommendation as written before the owner's decision is preserved below for the audit trail.*
+
+### Recommendation: **CONDITIONAL PASS** — superseded by the owner's PASS above
 
 **Recommended, not decided.** Under Architecture Rule 7 / `D-007`, only the Project Owner records a gate decision. This report recommends; you decide. Silence is not consent.
 

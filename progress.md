@@ -5,10 +5,13 @@
 | Phase | Name | Status | Gate |
 |---|---|---|---|
 | 00 | Decision Lock and Scope Control | ✅ Complete | **PASS** — recorded by owner 2026-07-28, no conditions |
-| 01 | Workspace, Repository, and Project Memory | Work complete; reviewer returned FAIL, findings addressed | Gate report written — **awaiting owner decision** |
-| 02–24 | — | Not started | — |
+| 01 | Workspace, Repository, and Project Memory | ✅ Complete | **PASS** — recorded by owner 2026-07-29, no conditions |
+| 02 | Capability Registry and Skill Foundation | ⏸️ Not started — prerequisite satisfied, awaiting owner to paste the phase prompt | — |
+| 03–24 | — | Not started | — |
 
-No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 02 has not been started.**
+No phase may auto-start the next (Architecture Rule 7 / `D-007`). Phase 02's prerequisite gate is now satisfied, but Phase 02 begins only when the owner manually starts it. **Phase 02 has not been started.**
+
+**Outstanding despite the PASS:** the private GitHub remote (`D-030`) still does not exist, so `R-19` remains `OPEN` — five commits on one disk, no off-machine copy. The gate decision closed the phase, not the exposure.
 
 ---
 
@@ -39,6 +42,8 @@ No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 02 has
 17. Re-ran the full V-1…V-10a validation suite against the corrected, committed state, **recording each command and its actual output** — the evidence the reviewer correctly found missing (F-03).
 18. Scored the rubric and wrote `agent_runs/phase-01/PHASE_GATE_REPORT.md`, including the rollback procedure the checklist requires and the phase had lacked (F-02).
 19. **Stopped at the gate.** Phase 02 not started.
+20. **Late correction (2026-07-29).** After the gate report was written, the Project Owner questioned the working-tree state, which surfaced two Phase 00 registers this phase had made factually stale: `RISK_REGISTER.md` `R-14`/`R-19` still asserted no Git repository exists, and `OPEN_QUESTIONS.md` was missing the `Q-007` escalation that reviewer Finding F-10 required. Both fixed; recorded as `findings.md` F-01-09; Auditability lowered 4 → 3 and the rubric average 4.25 → 4.17.
+21. **Gate decision recorded (2026-07-29).** Owner recorded **PASS**, unconditional, having been shown the CONDITIONAL PASS recommendation, its three reasons, and the Auditability downgrade. `CURRENT_PHASE.md` advanced to Phase 02 / NOT STARTED. **Phase 02 has not been started** — only the bookkeeping was updated. No Phase 02 work of any kind has been performed.
 
 > **Correction notice (2026-07-29).** Steps 15–17 above were originally written *before the work they describe had happened*, and committed in that state — including a pre-recorded gate recommendation of CONDITIONAL PASS sourced to a report that did not exist. The independent reviewer caught this and returned FAIL on it. The claims are now true as written, but they were not when first committed. Recorded as `findings.md` **F-01-08** rather than quietly repaired, because an audit trail that hides its own retraction is worth less than one that shows it.
 
