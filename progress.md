@@ -1,0 +1,107 @@
+# Progress
+
+## Status summary
+
+| Phase | Name | Status | Gate |
+|---|---|---|---|
+| 00 | Decision Lock and Scope Control | ✅ Complete | **PASS** — recorded by owner 2026-07-28, no conditions |
+| 01 | Workspace, Repository, and Project Memory | ✅ Work complete | Gate report written — **awaiting owner decision** |
+| 02–24 | — | Not started | — |
+
+No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 02 has not been started.**
+
+---
+
+## Phase 01 — 2026-07-28
+
+**Objective:** Create the standalone repository, canonical memory files, protected boundaries, and repeatable local setup.
+
+**Run ID:** `phase-01-2026-07-28-a`
+
+### Sequence of work
+
+1. Read the governing files: `CURRENT_PHASE.md`, `MASTER_LINEAR_BUILD_PLAN.md`, `README.md`, `00_MASTER_START_HERE.md`, `DECISIONS.md`, `user-guide/USER_INSTRUCTIONS.md`, `findings.md`, `progress.md`, `PROMPT_AND_BUILD_QUALITY_RUBRIC.md`, the Phase 01 prompt and checklist, and `agent_runs/phase-00/PHASE_GATE_REPORT.md`.
+2. Confirmed the prerequisite gate: Phase 00 **PASS**, owner-recorded, unconditional. Verified against the gate report itself rather than the summary in `CURRENT_PHASE.md`.
+3. Inspected repository and Git status. Confirmed **no Git repository existed** — `fatal: not a git repository`. `R-19` was live exactly as Phase 00 described.
+4. **First action: `git init -b main`.** Nothing staged, so the repository could exist before `.gitignore` did without risk. Verified Git identity was already configured and `gh` 2.96.0 present.
+5. Verified PC-1 by path comparison: the project and Rough-Draft-Builders-Club are **siblings**, neither nested in the other.
+6. Pre-commit secret sweep: zero credential files across 11 filename patterns; zero secret-shaped strings in content across the whole tree.
+7. Built the dependency-aware task graph (`task_plan.md`), classified inputs, and assigned exactly one owner per file.
+8. Ran the Environment Inspector and Repository Architect **concurrently** — genuinely independent: one reads the machine, the other reads Phase 00 documents; neither cites the other.
+9. **Cross-checked the Environment Inspector's findings independently** rather than accepting its self-report (`F-00-05`). All 11 tools matched, including the three absences.
+10. Ran the Windows Setup Specialist **only after** the Inspector finished, because `.env.example` and the README setup path depend on real version data. This is the sequencing `F-00-07` demanded.
+11. Ran mechanical validation **before** review, per `F-00-04`: `.gitignore` behaviour, ID resolution, phase-deliverable accuracy, path existence.
+12. Integrated centrally: `task_plan.md`, `DECISIONS.md` (D-029–D-035), `findings.md` (F-01-01–F-01-06), `progress.md`, `CURRENT_PHASE.md`.
+13. Took the baseline commit — the first commit in the project's history.
+14. Ran the full validation suite against the committed state.
+15. Ran the Independent Setup Reviewer, which authored none of the work under review.
+16. Addressed reviewer findings, re-ran validation, scored the rubric, wrote the gate report.
+17. **Stopped at the gate.** Phase 02 not started.
+
+### What went right
+
+- **Git exists.** The single most important outcome. Phase 00's work was unrecoverable for its entire duration; it no longer is.
+- **The sequencing lesson held.** `F-00-07` was the Phase 00 defect that propagated. This phase's one dependent task was serialized, and the parallel pair was genuinely independent. No defect propagated between specialists.
+- **Mechanical checks ran before review, not after** — the process change `F-00-04` called for.
+- **No file had two owners**, and no specialist wrote outside its assigned set. `F-00-09` did not recur.
+
+### What went wrong
+
+- **My own verification scripts returned two false results** before any deliverable was tested — a broken version probe and a `.gitignore` check that misread negated patterns. Both were caught only by contradiction against known facts. This is `F-01-04`, and it is the most transferable lesson from this phase: Phase 00 concluded mechanical checks are more trustworthy than review, which is true, but the checker is itself unverified code. A green check proves nothing until the checker has been shown to go red.
+- **The `MASTER_PLAN.md` gap was worse than `F-00-02` recorded.** All 25 phase prompts list it unconditionally in READ FIRST. Every phase was scheduled to read a file that had never existed.
+- **A plan gap surfaced that Phase 01 cannot fix:** Google Cloud is named in the architecture as the scheduled-automation platform, but **no phase prompt owns it** (`F-01-02`). Recorded as `UNRESOLVED` for Phase 02 and the owner.
+
+### Carry-forward for Phase 02
+
+- **`D-030` is the one owner action from this phase:** create the private GitHub remote and push. Until then the repository is local-only and `R-19` is reduced, not closed.
+- Phase 02 owns `CAPABILITY_REGISTRY.md` and the capability decisions this phase deliberately did not make (`D-035`) — including whether `gcloud` gets installed, and the larger question in `F-01-02` of which phase owns Google Cloud at all.
+- Nine open questions remain (`Q-001`–`Q-009`); `Q-004` is still the only `BLOCKED` item and still gates Phase 05.
+- No `SECURITY_POLICY.md` exists (`D-027`). **No credential may be introduced before Phase 03 produces it.**
+- Verify the checker before trusting the check (`F-01-04`).
+
+---
+
+## Phase 00 — 2026-07-28
+
+**Objective:** Convert all current answers, recommendations, assumptions, and unresolved items into controlled project decisions before implementation.
+
+### Sequence of work
+
+1. Read all governing files. Established that the project directory contains only the draft build package — no `CLAUDE.md`, `MASTER_PLAN.md`, `CURRENT_PHASE.md`, `DECISIONS.md`, `OPEN_QUESTIONS.md`, `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`, or `CAPABILITY_REGISTRY.md`, and no `.git`.
+2. Confirmed Phase 00 as the correct and only valid starting phase. No prior gate exists to validate.
+3. Gathered owner intake via four multiple-choice questions before any drafting began. Four answers confirmed; two offered non-goals explicitly declined.
+4. Built the task graph and assigned one owner per file across three drafting specialists.
+5. Ran the three specialists. *(Sequencing error — see below.)*
+6. Integrated centrally. Found and fixed one cross-file contradiction: original `D-013` prohibited *reading* the Rough-Draft-Builders-Club repo, contradicting `user-guide/USER_INSTRUCTIONS.md`, which permits reading explicitly approved files. Corrected across six locations in five files.
+7. Wrote `CURRENT_PHASE.md`.
+8. Ran an independent reviewer that authored none of the deliverables. Verdict: **FAIL**, 19 findings, rubric average 3.25.
+9. Addressed all 19 findings. Created `INTAKE_RECORD.md`, added Q-008 through Q-011 and D-027/D-028, split D-019/D-019a and D-016/D-016a, downgraded D-020 to `INFERRED`, normalized the status vocabulary, and corrected fabricated owner attributions.
+10. Ran six mechanical verification checks with recorded commands and output. All pass. Check 5 caught four residual bad citations the reviewer had missed; fixed.
+11. Wrote the audit-trail artifacts (`agent_runs/phase-00/handoffs/HANDOFFS.md`, `findings.md`, this file) and the phase gate report.
+12. **Stopped at the gate.** Phase 01 not started.
+13. **Second intake round (2026-07-28).** Presented the three gate conditions to the owner. All cleared: `INTAKE_RECORD.md` confirmed accurate; `Q-010` answered (approval gates always win; automate aggressively); `Q-011` answered (Security threshold satisfied by Permissions). `D-019a`, `D-020`, and `D-028` upgraded to `APPROVED`. Rubric rescored — Inputs 4 → 5, average 3.92 → 4.00, with the arithmetic coincidence disclosed rather than presented as a clean pass. Recommendation moved from CONDITIONAL PASS to PASS.
+14. **Gate decision recorded (2026-07-28).** Owner recorded **PASS**, unconditional, having been shown the arithmetic disclosure and the option to return CONDITIONAL PASS instead. `CURRENT_PHASE.md` advanced to Phase 01 / NOT STARTED. **Phase 01 has not been started** — only the bookkeeping was updated. No Phase 01 work of any kind has been performed.
+
+### Phase 00 final tally
+
+19 reviewer findings, all addressed. 30 decisions (22 APPROVED, 1 INFERRED, 1 PROPOSED, 5 UNRESOLVED, 1 BLOCKED). 11 questions raised, 2 resolved, 9 carried forward. 19 risks registered. 6 mechanical verification checks, all passing. 12 files created, 0 pre-existing files modified. Rubric average 4.00.
+
+### Deliverables produced
+
+Seven required: `DECISIONS.md`, `OPEN_QUESTIONS.md`, `SCOPE.md`, `NON_GOALS.md`, `RISK_REGISTER.md`, `ACCEPTANCE_CRITERIA.md`, `CURRENT_PHASE.md`.
+
+Five additional, created in response to review findings: `INTAKE_RECORD.md`, `findings.md`, `progress.md`, `agent_runs/phase-00/handoffs/HANDOFFS.md`, `agent_runs/phase-00/PHASE_GATE_REPORT.md`.
+
+### What went wrong
+
+- **Parallelism error (my fault as phase owner).** The Product Strategist's outputs depend on the Requirements Analyst's IDs — twenty-nine citations across three files — yet both ran concurrently, violating Architecture Rule 5. One defect propagated as a result. Correct sequencing for future phases: Requirements Analyst → (Product Strategist ∥ Risk Analyst).
+- **No verification pass before review.** The mechanical checks run at step 10 would have caught three real defects had they been run at step 6. They are cheap and should be standard before handing anything to a reviewer.
+- **Intake was not durably recorded at the time it was gathered.** Fixed retroactively, but the correct move is to write the record before any deliverable cites it.
+
+### Carry-forward for Phase 01
+
+- **First action: initialize Git and take a baseline commit.** `R-19` is active until then, and every correction made in Phase 00 is currently unrecoverable.
+- Design against the owner-confirmed rule: **automate aggressively within the gates, never through them** (`D-019a` + `D-020`).
+- `Q-004` (Google Drive access) is the project's only `BLOCKED` item; it gates Phase 05, so there is time, but it needs owner action.
+- Nine open questions remain unresolved (Q-001 through Q-009), each documented with the exact owner action required. `Q-001` should be answered before Phase 09.
+- Sequence specialists correctly: dependent outputs must not be parallelized. See F-00-07.
