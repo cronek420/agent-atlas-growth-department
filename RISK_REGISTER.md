@@ -1,9 +1,13 @@
 # Risk Register
 
 **Project:** agent-atlas-growth-department (marketing operations build package for Rough Draft Builders Club)
-**Phase:** 00 — Decision Lock and Scope Control
-**Owner of this file:** Risk Analyst (specialist), integrated by Phase 00 Owner
-**Status as of:** 2026-07-28
+**Phase:** 00 — Decision Lock and Scope Control; amended by Phase 01
+**Owner of this file:** Risk Analyst (specialist), integrated by Phase 00 Owner; amended by the Phase 01 Owner
+**Status as of:** 2026-07-29
+
+> **Phase 01 amendment (2026-07-29).** `R-14` and `R-19` were written at day zero, when no Git repository existed, and asserted that as a `CONFIRMED` present-tense fact. Phase 01 initialized the repository, which made both descriptions **false** while they still read as confirmed. Both are now reframed rather than closed: local recovery exists, but no off-machine copy does. Neither is marked `MITIGATED` — that requires the private remote (`D-030`), an owner action.
+>
+> This amendment was missed during Phase 01's own integration and caught only when the Project Owner questioned the working-tree state afterward. `findings.md` **F-01-09** records why: the phase wrote a *finding* saying the register should be updated, and never updated the register.
 
 ## Purpose and scope
 
@@ -70,7 +74,7 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 | ID | Description | Likelihood | Impact | Basis | Mitigation (planned) | Owner | Status |
 |---|---|---|---|---|---|---|---|
 | R-13 | Secrets or credentials (API keys, platform tokens) could be committed to the repository or exposed in logs once integrations begin, especially given many future phases (10, 16, 17, 18) require external API access. | Low (pre-launch; no credentials exist yet) | Critical (if realized) | CONFIRMED — `user-guide/USER_INSTRUCTIONS.md` ("Never paste secrets into prompts") explicitly prescribes `.env` for local development, Google Secret Manager for production, and `.env.example` with placeholder names only; the Phase 00 mandate states "Never expose secrets." *(Source corrected per Reviewer Finding 13: originally miscited to README, which contains no such content, and used "implies" under a CONFIRMED label.)* | No SECURITY_POLICY.md exists yet in this repository as of Phase 00 — now tracked as `DECISIONS.md` D-027. An explicit secrets-handling policy (`.env.example` pattern, `.gitignore` rules, no secrets in Markdown/logs) must exist before any credential is introduced in Phase 02 (Capability Registry) or later. | Phase 03 Owner (future) | OPEN |
-| R-14 | Repository does not yet exist under version control (confirmed: "not yet a git repo"), so there is currently no access-control, branch-protection, or audit trail for who changed what. This is a security gap distinct from R-19's data-loss framing. | Medium | Medium | CONFIRMED (working directory is not yet a git repo) | Phase 01 (Workspace, Repository, and Project Memory) is explicitly scoped to create the repository and protected boundaries. Until Phase 01 completes, no security controls beyond local filesystem permissions exist. | Phase 01 Owner (future) | OPEN |
+| R-14 | ~~Repository does not yet exist under version control~~ **UPDATED 2026-07-29 (Phase 01):** a Git repository now exists on branch `main` with an authorship trail, so the "no audit trail for who changed what" gap is closed locally. **What remains open:** there is no *remote*, therefore no branch protection, no access control beyond local filesystem permissions, and no second copy an access-control policy could even apply to. Distinct from R-19's data-loss framing. | Low (reduced from Medium — local history now exists) | Medium | CONFIRMED (`git rev-parse` succeeds; branch `main`; `git remote -v` empty) | **Partially mitigated.** Phase 01 initialized the repository (`D-029`) and committed a full baseline. Branch protection and access control require the private remote, which is an owner action (`D-030`) documented in `README.md` and deliberately not performed by any agent. Phase 03 owns the access-control policy that would govern it. | Project Owner (`D-030`); Phase 03 Owner (policy) | OPEN |
 
 ## 6. Process Risks
 
@@ -90,7 +94,7 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 
 | ID | Description | Likelihood | Impact | Basis | Mitigation (planned) | Owner | Status |
 |---|---|---|---|---|---|---|---|
-| R-19 | The repository is not yet initialized under version control (confirmed: "not yet a git repo, this is a fresh, uninitialized project"). Until Phase 01 creates the repository, any file loss, accidental overwrite, or corruption of the draft build package or Phase 00 deliverables is currently unrecoverable — there is no commit history to roll back to. | High (current state, until Phase 01 completes) | High | CONFIRMED (working directory confirmed not a git repo; only draft build-package instructions exist) | This is an active, present-tense risk, not a future one. Recommended immediate owner action (outside this phase's authorized scope, since Phase 00 performs no code/repo work): initialize git and take a baseline commit as the first action of Phase 01. Until then, the owner should avoid destructive edits to the working directory outside of what Phase 00 deliverables require. | Owner / Phase 01 Owner (future) | OPEN |
+| R-19 | ~~The repository is not yet initialized under version control~~ **REFRAMED 2026-07-29 (Phase 01):** version control now exists — `git init -b main` plus a baseline commit ran as Phase 01's first action, so file loss, accidental overwrite, and corruption are recoverable for the first time. **The risk is not closed, it has changed shape: there is no off-machine copy.** All four commits live on a single disk (`C:`). Disk failure, theft, ransomware, or accidental deletion of the folder still loses the entire project, history included. | Medium (reduced from High — local recovery exists; hardware/total-loss exposure does not) | High | CONFIRMED (4 commits on `main`; `git remote -v` returns empty — no off-machine copy exists) | **Partially mitigated, and deliberately not marked MITIGATED.** In-place recovery is proven, not asserted: during Phase 01 an encoding bug corrupted 73 characters in `DECISIONS.md` and `git checkout -- DECISIONS.md` restored it in one command. **To close this risk the Project Owner must create the private GitHub remote and push** (`D-030`; exact commands in `README.md` § "Git and the private remote"). No agent will do this — it is outward-facing and account-level. Until then, treat the working directory as the only copy. | Project Owner (`D-030`) | OPEN |
 
 ---
 

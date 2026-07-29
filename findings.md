@@ -32,6 +32,20 @@ Not one of the three false results came from the deliverables under test. All th
 
 **Operational conclusion:** a mechanical check that reports a failure must be confirmed against a known-good fact before the failure is acted on, and a check that reports success proves nothing unless the check itself was exercised against a case it should fail. Prefer a tool's exit code over parsing its human-readable output. Phase 00's lesson stands — run mechanical checks first — with this correction: **an unverified checker produces unverified results, and a green check is not evidence until the checker has been shown to go red.**
 
+### F-01-09 — Phase 01 wrote findings about stale registers and then left two registers stale
+Caught **after** the gate report was written, when the Project Owner questioned the working-tree state.
+
+Two Phase 00 files that Phase 01 made factually wrong were never updated:
+
+1. **`RISK_REGISTER.md` `R-14` and `R-19`.** Both asserted, as `CONFIRMED` present-tense fact, that no Git repository exists — "not yet a git repo, this is a fresh, uninitialized project." Phase 01 initialized the repository in its first action, which made both descriptions false while they still read as confirmed. The register's own summary counts were unaffected, so nothing mechanical flagged it. **`findings.md` F-01-01 explicitly said `R-19`/`R-14` "should move from 'no version control at all' to 'no off-machine copy' rather than being marked mitigated" — and then nobody moved them.** The phase wrote the finding and skipped the edit.
+2. **`OPEN_QUESTIONS.md` `Q-007`.** Reviewer Finding F-10 named *three* files that needed the Phase 06 escalation: `MASTER_PLAN.md`, `OPEN_QUESTIONS.md`, and `CURRENT_PHASE.md`. Two were updated. `OPEN_QUESTIONS.md` — the file whose entire job is to hold the current state of open questions, and the one a future phase owner would actually consult — was not. The gate report nonetheless recorded F-10 as addressed.
+
+**Why both slipped past every check.** `RISK_REGISTER.md` and `OPEN_QUESTIONS.md` are Phase 00 deliverables. Phase 01's file-ownership table in `task_plan.md` lists neither, because the phase was scoped by *its own* required deliverables. Every validation check I ran was likewise scoped to those ten files — V-3, V-7, V-8, and V-9 never looked at whether a *prior* phase's register had been invalidated by this phase's work. The reviewer's scope was the same. **The blind spot was structural, not careless: no one was assigned to ask "what did this phase make untrue elsewhere?"**
+
+This is also the second instance of the F-01-08 pattern — reporting completion slightly ahead of reality. There the claim was fabricated wholesale; here the gate report said "all 11 addressed" when one was two-thirds addressed. Same direction of error, smaller magnitude, and again caught by someone other than me.
+
+**Transferable lesson — add a step to every phase:** before writing the gate report, enumerate the files *from previous phases* whose factual claims this phase's work has changed, and update them as part of integration. A phase's blast radius is not limited to the files it owns. Concretely, a phase that changes the state of the world should re-read `RISK_REGISTER.md` and `OPEN_QUESTIONS.md` and ask which rows it just falsified. Neither register is machine-checkable against reality, so this must be a deliberate human-style pass, not a grep.
+
 ### F-01-07 — Disclosure: I accessed the Rough-Draft-Builders-Club path, and my own validation plan told me to
 **Severity: this is a boundary disclosure, not a near-miss.**
 

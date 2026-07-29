@@ -94,7 +94,15 @@ Q-008 through Q-011 were added by the Phase 00 Owner in response to Independent 
 ---
 
 ### Q-007 — Which specific files in the Rough-Draft-Builders-Club repository are "explicitly approved" as fact sources
-**Status:** UNRESOLVED
+**Status:** UNRESOLVED — **escalated by Phase 01: may block Phase 06's *start*, not merely its content**
+
+> **Phase 01 escalation (2026-07-29).** Raised by the Repository Architect and confirmed by the Independent Setup Reviewer (Finding F-10).
+>
+> `docs/PROJECT_BOUNDARIES.md` §2 adopts the fail-closed reading of the user guide: reading is permitted for *explicitly approved* files, approval is a stated precondition, and **no file has been designated** — so the approved set is empty and the read pathway grants nothing in practice.
+>
+> Every Phase 06 deliverable (`COMPANY_PROFILE.md`, `PRODUCT_PROFILE.md`, `OFFER_CATALOG.md`, `APPROVED_CLAIMS.md`, `EVIDENCE_REGISTER.md`) is an assertion about Rough Draft Builders Club, **no alternative source is named anywhere in the plan**, and Phase 06's own pass conditions forbid inventing product facts. Phase 06 may therefore have no authorized source set to work from at all.
+>
+> **Not promoted to `BLOCKED`** — that is the Project Owner's call, Phase 06 is five gates away, and naming a file list resolves it cheaply. Recorded so Phase 06 does not discover it at the start line. Also carried into `MASTER_PLAN.md`.
 
 **Question:** `user-guide/USER_INSTRUCTIONS.md` already permits this project to read *explicitly approved* source files from `C:\Users\crone\Projects\Rough-Draft-Builders-Club` (writes remain prohibited — see D-013). Which specific files or paths does the owner designate as approved sources of validated product/company facts for Phase 06 onboarding (e.g., product descriptions, pricing structure, service area)?
 
@@ -188,7 +196,7 @@ Original question retained below for the record.
 | Q-004 | Google Drive folder location/access | BLOCKED | Phase 05, 15, 19 |
 | Q-005 | Existing social account status | UNRESOLVED | Phase 10, 11, 16 |
 | Q-006 | Brand asset source location | UNRESOLVED | Phase 07, 13 |
-| Q-007 | Which specific Rough-Draft-Builders-Club files are approved fact sources | UNRESOLVED | Phase 06 |
+| Q-007 | Which specific Rough-Draft-Builders-Club files are approved fact sources | UNRESOLVED — **may block Phase 06's start** (Phase 01 escalation) | Phase 06 |
 | Q-008 | Backup approver / accept single-approver SPOF | UNRESOLVED | Phase 03, 15, 21 |
 | Q-009 | Data-privacy handling for lead/contact data | UNRESOLVED | Phase 04, 17, 18 |
 | Q-010 | Precedence: low-time-budget constraint vs. approval gates | ✅ RESOLVED 2026-07-28 | — |
