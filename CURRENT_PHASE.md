@@ -19,17 +19,16 @@ Full evidence: `agent_runs/phase-01/PHASE_GATE_REPORT.md`.
 
 **Phase 00 — Decision Lock and Scope Control: ✅ PASS**, recorded 2026-07-28, no conditions.
 
-## ⚠️ Outstanding from Phase 01 — passed the gate, still not done
+## Outstanding from Phase 01
 
-The gate decision resolved the phase. It did not resolve these.
-
-| Item | State | Why it still matters |
+| Item | State | Notes |
 |---|---|---|
-| **`D-030` — private GitHub remote** | **Not created.** `git remote -v` is empty | **`R-19` is still `OPEN`.** All five commits are on one disk. Hardware failure, theft, or an accidental folder delete loses the entire project *and its history*. Passing the gate did not create a backup. Commands: `README.md` § "Git and the private remote" |
+| **`D-030` — private GitHub remote** | ✅ **DONE 2026-07-29** | `cronek420/agent-atlas-growth-department`, visibility **private**, `origin` tracking `main`, local and remote in sync at `929bab5`. **`R-19` is now `MITIGATED`** — the first risk this project closed by building a control. Residual: the mirror is only as current as the last push, so **push at every phase gate** |
 | Independent re-review of the Phase 01 remediation | Not performed | The reviewer's 11 findings and the later `F-01-09` gaps were fixed and verified by the same party that caused them. Owner accepted this |
-| `F-01-09` structural gap | Unassigned | Nothing requires a phase to check what its work made untrue in *prior* phases' files. Phases 05 and 16 will hit this |
+| `F-01-09` structural gap | Unassigned | Nothing requires a phase to check what its work made untrue in *prior* phases' files. Phases 05 and 16 will hit this. Applied deliberately during the `D-030` close-out — 10 files referenced the old "local-only" state and were reconciled |
+| Branch protection on `main` | Not configured | `R-14` is `MONITORING`. `main` accepts force-pushes. Phase 03 owns the access-control policy |
 
-**None of these blocks Phase 02.** They are recorded here so they do not quietly disappear behind a passed gate.
+**None of these blocks Phase 02.**
 
 ## How to start Phase 02
 

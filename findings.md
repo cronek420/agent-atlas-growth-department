@@ -4,8 +4,16 @@ Running log of material findings across phases. Newest phase first.
 
 ## Phase 01 — Workspace, Repository, and Project Memory (2026-07-28)
 
-### F-01-01 — `R-19` is reduced but not closed: the repository is local-only
-`git init -b main` ran as the phase's first action, and a baseline commit now exists. Every Phase 00 correction is recoverable for the first time. **But no remote exists**, so a disk failure still loses the entire project. `R-19`/`R-14` should move from "no version control at all" to "no off-machine copy" rather than being marked mitigated. Closing it requires the owner to create the private GitHub remote (`D-030`) — an outward-facing, account-level action reserved to the owner. Until then the mitigation is partial and should be described that way.
+### F-01-01 — `R-19` closed: version control *and* an off-machine copy now exist
+`git init -b main` ran as the phase's first action, making every Phase 00 correction recoverable for the first time. **Closed 2026-07-29** when the Project Owner created the private GitHub remote (`D-030`) and all 6 commits were mirrored off-machine. `R-19` → `MITIGATED`, `R-14` → `MONITORING`.
+
+**A reconciliation was required, and it is worth recording.** The remote had been created through the GitHub web UI with auto-initialization, so it held a stub `README.md` and `.gitattributes` on a history unrelated to ours. `gh repo create` therefore failed with *"Name already exists on this account"*, and a plain `git push` would have been rejected as non-fast-forward. Resolved by inspecting the remote first — 1 commit, 2 files, 128 bytes total, both GitHub defaults — confirming nothing of value was there, obtaining explicit owner approval, and force-pushing with `--force-with-lease` **pinned to the inspected commit `f282b89`** so the push would abort if the remote had changed underneath.
+
+**Two transferable points:**
+1. **Never force-push to a remote you have not inspected.** "The remote is probably just a stub" is a guess; `gh api .../contents` turns it into a fact in seconds. The lease pin makes the guess unnecessary even if inspection were stale.
+2. **`README.md`'s own fallback section had already warned to create the repo empty** — no README, no `.gitignore`, no licence — precisely to avoid this. The documentation was right and the situation still arose, which is a reminder that a warning in a setup guide does not prevent a path taken before the guide is read.
+
+**Residual risk, not zero:** the mirror is only as current as the last push. Work committed locally and not pushed is single-copy again. Standing practice recorded in `README.md` and `CLAUDE.md`: push at every phase gate.
 
 ### F-01-02 — Google Cloud SDK is not installed, and no phase actually owns Google Cloud
 Two related gaps, found independently by the Environment Inspector and the Repository Architect.

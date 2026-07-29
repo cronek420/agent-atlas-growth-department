@@ -74,7 +74,7 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 | ID | Description | Likelihood | Impact | Basis | Mitigation (planned) | Owner | Status |
 |---|---|---|---|---|---|---|---|
 | R-13 | Secrets or credentials (API keys, platform tokens) could be committed to the repository or exposed in logs once integrations begin, especially given many future phases (10, 16, 17, 18) require external API access. | Low (pre-launch; no credentials exist yet) | Critical (if realized) | CONFIRMED — `user-guide/USER_INSTRUCTIONS.md` ("Never paste secrets into prompts") explicitly prescribes `.env` for local development, Google Secret Manager for production, and `.env.example` with placeholder names only; the Phase 00 mandate states "Never expose secrets." *(Source corrected per Reviewer Finding 13: originally miscited to README, which contains no such content, and used "implies" under a CONFIRMED label.)* | No SECURITY_POLICY.md exists yet in this repository as of Phase 00 — now tracked as `DECISIONS.md` D-027. An explicit secrets-handling policy (`.env.example` pattern, `.gitignore` rules, no secrets in Markdown/logs) must exist before any credential is introduced in Phase 02 (Capability Registry) or later. | Phase 03 Owner (future) | OPEN |
-| R-14 | ~~Repository does not yet exist under version control~~ **UPDATED 2026-07-29 (Phase 01):** a Git repository now exists on branch `main` with an authorship trail, so the "no audit trail for who changed what" gap is closed locally. **What remains open:** there is no *remote*, therefore no branch protection, no access control beyond local filesystem permissions, and no second copy an access-control policy could even apply to. Distinct from R-19's data-loss framing. | Low (reduced from Medium — local history now exists) | Medium | CONFIRMED (`git rev-parse` succeeds; branch `main`; `git remote -v` empty) | **Partially mitigated.** Phase 01 initialized the repository (`D-029`) and committed a full baseline. Branch protection and access control require the private remote, which is an owner action (`D-030`) documented in `README.md` and deliberately not performed by any agent. Phase 03 owns the access-control policy that would govern it. | Project Owner (`D-030`); Phase 03 Owner (policy) | OPEN |
+| R-14 | ~~Repository does not yet exist under version control~~ **UPDATED 2026-07-29:** a Git repository exists on `main` with an authorship trail, and a **private** GitHub remote now provides account-level access control. **What remains open:** no branch protection is configured (`main` accepts force-pushes — one was used to reconcile the auto-init stub), and no access-control policy exists to govern the repo. Distinct from R-19's data-loss framing. | Low | Medium | CONFIRMED (remote exists, `private=true`; no branch-protection ruleset configured) | **Partially mitigated.** `D-029` created the repository, `D-030` the private remote. **Not closed:** branch protection on `main` is unconfigured, and Phase 03 owns the access-control policy (`AGENT_PERMISSION_MATRIX.md`, `SECURITY_POLICY.md`). Single-approver SPOF (`Q-008`) also bears on who may approve changes. | Phase 03 Owner (policy); Project Owner (branch protection) | MONITORING |
 
 ## 6. Process Risks
 
@@ -94,7 +94,7 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 
 | ID | Description | Likelihood | Impact | Basis | Mitigation (planned) | Owner | Status |
 |---|---|---|---|---|---|---|---|
-| R-19 | ~~The repository is not yet initialized under version control~~ **REFRAMED 2026-07-29 (Phase 01):** version control now exists — `git init -b main` plus a baseline commit ran as Phase 01's first action, so file loss, accidental overwrite, and corruption are recoverable for the first time. **The risk is not closed, it has changed shape: there is no off-machine copy.** All four commits live on a single disk (`C:`). Disk failure, theft, ransomware, or accidental deletion of the folder still loses the entire project, history included. | Medium (reduced from High — local recovery exists; hardware/total-loss exposure does not) | High | CONFIRMED (4 commits on `main`; `git remote -v` returns empty — no off-machine copy exists) | **Partially mitigated, and deliberately not marked MITIGATED.** In-place recovery is proven, not asserted: during Phase 01 an encoding bug corrupted 73 characters in `DECISIONS.md` and `git checkout -- DECISIONS.md` restored it in one command. **To close this risk the Project Owner must create the private GitHub remote and push** (`D-030`; exact commands in `README.md` § "Git and the private remote"). No agent will do this — it is outward-facing and account-level. Until then, treat the working directory as the only copy. | Project Owner (`D-030`) | OPEN |
+| R-19 | ~~The repository is not yet initialized under version control~~ ~~**REFRAMED 2026-07-29:** version control exists but there is no off-machine copy~~ **CLOSED 2026-07-29.** Version control exists (`git init -b main`, Phase 01's first action) **and an off-machine copy now exists**: all 6 commits are mirrored to the private GitHub remote `cronek420/agent-atlas-growth-department`. Disk failure, theft, ransomware, or folder deletion no longer lose the project or its history. | Low (residual only: work committed locally but not yet pushed) | High | CONFIRMED (verified 2026-07-29: local `HEAD` = remote `main` = `929bab5`; `git rev-list --count @{u}..HEAD` = 0; visibility `private`) | **MITIGATED.** Both recovery paths are proven rather than asserted: in-place recovery was demonstrated when an encoding bug corrupted 73 characters in `DECISIONS.md` and `git checkout --` restored it; off-machine recovery now exists via the remote. **Residual risk:** the mirror is only as current as the last `push`. Work committed locally and not pushed is still single-copy. Standing practice: push at every phase gate, at minimum. | Project Owner | **MITIGATED** |
 
 ---
 
@@ -106,13 +106,22 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 | Platform/Account | 2 | 1 | 0 | 0 |
 | Automation/LLM | 1 | 2 | 0 | 0 |
 | Compliance | 1 | 1 | 0 | 1 |
-| Security | 2 | 0 | 0 | 0 |
+| Security | 1 | 1 | 0 | 0 |
 | Process | 1 | 0 | 1 | 0 |
 | Scope/Dependency | 1 | 1 | 0 | 0 |
-| Data-Loss | 1 | 0 | 0 | 0 |
-| **Total** | **12** | **5** | **1** | **1** |
+| Data-Loss | 0 | 0 | 1 | 0 |
+| **Total** | **10** | **6** | **2** | **1** |
 
 Total = 19, matching R-01 through R-19. *(Corrected by the Phase 00 Owner per Independent Reviewer Finding 11: Compliance Monitoring was overstated as 2 — R-10 is MONITORING, R-11 is ACCEPTED, R-12 is OPEN — which made the grand total sum to 20 against only 19 risks.)*
+
+**Recount 2026-07-29 (Phase 01 close-out).** Two transitions, both driven by the private remote coming online (`D-030`):
+
+| Risk | Was | Now | Why |
+|---|---|---|---|
+| `R-19` Data-Loss | OPEN | **MITIGATED** | An off-machine copy exists — 6 commits mirrored to the private GitHub remote. This risk was live and unmitigated for the entire span of Phases 00 and 01 |
+| `R-14` Security | OPEN | **MONITORING** | Account-level access control now exists via the private remote; branch protection and the Phase 03 access-control policy do not |
+
+Totals move `12/5/1/1` → `10/6/2/1`, still summing to 19. **`R-19` is the first risk this project has actually closed by building the control rather than by deciding not to do the risky thing.**
 
 ## Notes on classification discipline
 

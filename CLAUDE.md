@@ -301,8 +301,10 @@ As of 2026-07-28:
   **Phase 02 has not been started** — only bookkeeping was advanced.
 - **Prerequisite gate:** Phase 01 — `PASS`, recorded by the Project Owner
   2026-07-29, no conditions. Evidence: `agent_runs/phase-01/PHASE_GATE_REPORT.md`.
-- **Outstanding despite the PASS:** the private GitHub remote (`D-030`) does not
-  exist, so `R-19` is still `OPEN` — five commits on one disk, no off-machine copy.
+- **Remote:** private GitHub repo `cronek420/agent-atlas-growth-department`,
+  created by the owner 2026-07-29 (`D-030`). `R-19` is **MITIGATED**. Push at
+  every phase gate — the mirror is only as current as the last push. **The repo
+  must stay private.**
 - **Prerequisite gate:** Phase 00 — `PASS`, recorded by the Project Owner
   2026-07-28, no conditions. Evidence:
   `agent_runs/phase-00/PHASE_GATE_REPORT.md`.

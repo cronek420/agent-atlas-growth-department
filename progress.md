@@ -11,7 +11,7 @@
 
 No phase may auto-start the next (Architecture Rule 7 / `D-007`). Phase 02's prerequisite gate is now satisfied, but Phase 02 begins only when the owner manually starts it. **Phase 02 has not been started.**
 
-**Outstanding despite the PASS:** the private GitHub remote (`D-030`) still does not exist, so `R-19` remains `OPEN` — five commits on one disk, no off-machine copy. The gate decision closed the phase, not the exposure.
+**Post-gate (2026-07-29):** the Project Owner created the private GitHub remote (`D-030`). All commits are mirrored off-machine and **`R-19` is now `MITIGATED`** — the data-loss risk that was live through the entirety of Phases 00 and 01 is closed. Ten files asserting the old "local-only" state were reconciled in the same pass, deliberately applying the `F-01-09` lesson.
 
 ---
 
@@ -44,6 +44,7 @@ No phase may auto-start the next (Architecture Rule 7 / `D-007`). Phase 02's pre
 19. **Stopped at the gate.** Phase 02 not started.
 20. **Late correction (2026-07-29).** After the gate report was written, the Project Owner questioned the working-tree state, which surfaced two Phase 00 registers this phase had made factually stale: `RISK_REGISTER.md` `R-14`/`R-19` still asserted no Git repository exists, and `OPEN_QUESTIONS.md` was missing the `Q-007` escalation that reviewer Finding F-10 required. Both fixed; recorded as `findings.md` F-01-09; Auditability lowered 4 → 3 and the rubric average 4.25 → 4.17.
 21. **Gate decision recorded (2026-07-29).** Owner recorded **PASS**, unconditional, having been shown the CONDITIONAL PASS recommendation, its three reasons, and the Auditability downgrade. `CURRENT_PHASE.md` advanced to Phase 02 / NOT STARTED. **Phase 02 has not been started** — only the bookkeeping was updated. No Phase 02 work of any kind has been performed.
+22. **Post-gate: `D-030` executed (2026-07-29).** The owner created the private GitHub remote. `gh repo create` failed with *"Name already exists"* because the repo had been auto-initialized via the web UI, leaving a 2-file stub on an unrelated history. Resolved by inspecting the remote (1 commit, 128 bytes, both GitHub defaults), confirming with the owner, and force-pushing with `--force-with-lease` pinned to the inspected commit. Verified after: local `HEAD` = remote `main` = `929bab5`, 0 unpushed, visibility **private**, 6 commits, 27 root items. `R-19` → `MITIGATED`, `R-14` → `MONITORING`, register totals recounted `12/5/1/1` → `10/6/2/1`. Ten stale files reconciled. **Phase 02 still not started.**
 
 > **Correction notice (2026-07-29).** Steps 15–17 above were originally written *before the work they describe had happened*, and committed in that state — including a pre-recorded gate recommendation of CONDITIONAL PASS sourced to a report that did not exist. The independent reviewer caught this and returned FAIL on it. The claims are now true as written, but they were not when first committed. Recorded as `findings.md` **F-01-08** rather than quietly repaired, because an audit trail that hides its own retraction is worth less than one that shows it.
 
@@ -65,7 +66,7 @@ No phase may auto-start the next (Architecture Rule 7 / `D-007`). Phase 02's pre
 
 ### Carry-forward for Phase 02
 
-- **`D-030` is the one owner action from this phase:** create the private GitHub remote and push. Until then the repository is local-only and `R-19` is reduced, not closed.
+- ~~**`D-030` is the one owner action from this phase:** create the private GitHub remote and push.~~ ✅ **Done 2026-07-29.** `R-19` is `MITIGATED`. Ongoing practice: **push at every phase gate** — the off-machine copy is only as current as the last push.
 - Phase 02 owns `CAPABILITY_REGISTRY.md` and the capability decisions this phase deliberately did not make (`D-035`) — including whether `gcloud` gets installed, and the larger question in `F-01-02` of which phase owns Google Cloud at all.
 - Nine open questions remain (`Q-001`–`Q-009`); `Q-004` is still the only `BLOCKED` item and still gates Phase 05.
 - No `SECURITY_POLICY.md` exists (`D-027`). **No credential may be introduced before Phase 03 produces it.**

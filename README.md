@@ -10,9 +10,9 @@ This package is a draft architecture and phased instruction set. It does not cre
 
 **As of 2026-07-29:** Phase 00 (Decision Lock and Scope Control) passed its gate. **Phase 01 (Workspace, Repository, and Project Memory) is complete and awaiting the owner's gate decision** — see `agent_runs/phase-01/PHASE_GATE_REPORT.md`. The project is now an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
 
-The repository is **local-only**. No GitHub remote exists yet — creating it is a Project Owner action (`D-030`, see [Git and the private remote](#git-and-the-private-remote)). Until then, a disk failure still loses everything.
+The repository is backed up to a **private** GitHub remote — `cronek420/agent-atlas-growth-department`, created by the Project Owner on 2026-07-29 (`D-030`). `R-19`, the data-loss risk that was live through Phases 00 and 01, is now **MITIGATED**.
 
-No external service is connected. No credential exists in this project.
+No other external service is connected. No credential exists in this project.
 
 ## Primary success criteria
 
@@ -233,14 +233,34 @@ Never paste two phase prompts in one session. No phase may auto-start the next o
 
 ## Git and the private remote
 
-### Where things stand
+### Where things stand — ✅ done
 
-- The repository **is** initialized locally, at the project root, on branch `main` (`D-029`).
-- The remote **does not exist yet**, and no agent will create it or push to it (`D-030`).
+- The repository is initialized locally on branch `main` (`D-029`).
+- **The private remote exists:** `cronek420/agent-atlas-growth-department`, visibility **private**, created by the Project Owner on 2026-07-29 (`D-030`). `origin` tracks `main`; local and remote are in sync.
 
-### Why the owner must do this personally
+Verify at any time:
 
-Creating a remote publishes repository content to a third-party service. That is an outward-facing, account-level action, and `user-guide/USER_INSTRUCTIONS.md` reserves account creation, terms acceptance, and identity verification to the **Project Owner** under "Human checkpoints." GitHub is the *inferred* host — Architecture Rule 1 names GitHub as the source of truth and `gh` 2.96.0 is installed — but confirming the host is the owner's call, not an agent's.
+```powershell
+gh repo view cronek420/agent-atlas-growth-department --json name,visibility
+```
+
+```powershell
+git status -sb
+```
+
+The second prints `## main...origin/main` plus `[ahead N]` if you have unpushed commits. **Push at every phase gate** — the off-machine copy is only as current as the last push, which is the sole residual part of `R-19`.
+
+### Why the owner had to do this personally
+
+Creating a remote publishes repository content to a third-party service. That is an outward-facing, account-level action, and `user-guide/USER_INSTRUCTIONS.md` reserves account creation, terms acceptance, and identity verification to the **Project Owner** under "Human checkpoints." GitHub was the *inferred* host — Architecture Rule 1 names it and `gh` 2.96.0 is installed — but confirming it was the owner's call.
+
+### One-time reconciliation, recorded for the audit trail
+
+The repository had been created through the GitHub web UI with auto-initialization, so it arrived holding a stub `README.md` and `.gitattributes` on a history unrelated to ours. That is why `gh repo create` reported *"Name already exists on this account"* and why a plain `git push` would have been rejected as non-fast-forward.
+
+With the owner's explicit approval, both stub files were discarded by a `--force-with-lease` push pinned to the inspected stub commit `f282b89`, so the push would abort if the remote had changed. Their entire content was the repo name and GitHub's default `* text=auto` line — nothing of the project was lost.
+
+**If you ever recreate this remote, create it empty** — no README, no `.gitignore`, no licence — and the first push will be a clean fast-forward needing no force.
 
 ### The repository must be private
 
@@ -280,9 +300,15 @@ git remote add origin https://github.com/<owner>/agent-atlas-growth-department.g
 git push -u origin main
 ```
 
-### Until this happens
+### Ongoing practice
 
-The repository is **local-only**. Git history protects against accidental edits and deletions, but it lives on the same disk as the working files. A disk failure still loses everything (`R-19`, `D-030`).
+The off-machine copy is only as current as the last `push`. Git history protects against accidental edits and deletions; the remote protects against losing the disk. **Push at every phase gate at minimum** — anything committed locally and not pushed is single-copy again, which is the residual part of `R-19`.
+
+```powershell
+git push
+```
+
+**Keep the repository private.** It holds business strategy, and later phases handle lead and contact data whose privacy treatment is still unresolved (`Q-009`).
 
 ---
 
