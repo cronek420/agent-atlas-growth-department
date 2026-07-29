@@ -43,7 +43,8 @@ The owner starts each phase by pasting its prompt. Silence is not approval.
 
 | Status | Meaning |
 |---|---|
-| `PASS (owner, date)` | Gate decision recorded by the Project Owner |
+| `PASS (owner, date)` | Gate decision recorded by the Project Owner, unconditional |
+| `CONDITIONAL PASS (owner, date)` | Gate decision recorded by the Project Owner with one or more **named conditions still open**. The phase counts as passed for the purpose of the next phase's prerequisite, and the conditions remain tracked until closed. *(Added by the Phase 02 Owner 2026-07-29 — the legend had no entry for a status the checklist has always allowed.)* |
 | `IN PROGRESS` | Phase started; gate not yet reported |
 | `AWAITING GATE DECISION` | Work complete, independent review done, gate report written — the Project Owner has not yet recorded a decision |
 | `NOT STARTED` | No work performed |
@@ -63,7 +64,7 @@ summarized tersely. Blocking questions are the open questions from
 |---|---|---|---|---|
 | 00 | Decision Lock and Scope Control | **PASS (owner, 2026-07-28)** | `DECISIONS.md`, `OPEN_QUESTIONS.md`, `SCOPE.md`, `NON_GOALS.md`, `RISK_REGISTER.md`, `ACCEPTANCE_CRITERIA.md`, `CURRENT_PHASE.md` | — |
 | 01 | Workspace, Repository, and Project Memory | **PASS (owner, 2026-07-29)** | `CLAUDE.md`, `README.md`, `MASTER_PLAN.md`, `task_plan.md`, `findings.md`, `progress.md`, `DECISIONS.md`, `.gitignore`, `.env.example`, `docs/PROJECT_BOUNDARIES.md` | — |
-| 02 | Capability Registry and Skill Foundation | **AWAITING GATE DECISION** — deliverables complete 2026-07-29; **independent review did not run** (`F-02-12`); recommendation **CONDITIONAL PASS** | `CAPABILITY_REGISTRY.md`, `SKILL_INSTALLATION_PLAN.md`, `CONNECTOR_ACTIVATION_PLAN.md`, `CUSTOM_SKILL_BACKLOG.md`, `SKILL_SECURITY_POLICY.md`, `SKILL_TEST_PLAN.md` — all six delivered | — (opened `Q-012`–`Q-017`; none blocked this gate) |
+| 02 | Capability Registry and Skill Foundation | **CONDITIONAL PASS (owner, 2026-07-29)** — one condition **still open**: independent review never ran (`F-02-12`, `R-24`) | `CAPABILITY_REGISTRY.md`, `SKILL_INSTALLATION_PLAN.md`, `CONNECTOR_ACTIVATION_PLAN.md`, `CUSTOM_SKILL_BACKLOG.md`, `SKILL_SECURITY_POLICY.md`, `SKILL_TEST_PLAN.md` — all six delivered | — (opened `Q-012`–`Q-017`; none blocked this gate) |
 | 03 | Governance, Security, Approval, and Autonomy Policies | NOT STARTED | `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`, `BUDGET_POLICY.md`, `PUBLISHING_POLICY.md`, `MESSAGING_POLICY.md`, `DATA_RETENTION_POLICY.md`, `AGENT_PERMISSION_MATRIX.md` | `Q-008` |
 | 04 | Data Contracts and State Model | NOT STARTED | `schemas/` — product, brand, content, campaign, approval, experiment, lead, alert; `architecture/STATE_MACHINE.md` | `Q-009` |
 | 05 | Google Drive Living-Document Control Center | NOT STARTED | `architecture/DRIVE_CONTROL_CENTER.md`, `templates/DRIVE_FOLDER_MAP.md`, `templates/SHEET_SCHEMAS.md`, `templates/DOC_TEMPLATES.md`, `schemas/managed-file.schema.json`, `runbooks/DRIVE_SYNC_RECOVERY.md` | **`Q-004` — `BLOCKED`** |

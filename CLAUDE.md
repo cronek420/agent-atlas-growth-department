@@ -336,15 +336,7 @@ believe it, not this.**
 
 As of 2026-07-29:
 
-- **Current phase:** 02 — Capability Registry and Skill Foundation. All six
-  deliverables complete; **the independent review did NOT run** — it terminated on an
-  account monthly spend limit (`F-02-12`), so `agent_runs/phase-02/REVIEW_REPORT.md`
-  does not exist. Gate recommendation is **CONDITIONAL PASS** on that one condition,
-  which no agent can discharge: raising a spend limit is spending (`D-011`,
-  `NG-001`), and self-review violates `D-006`. Awaiting the Project Owner's gate
-  decision. Evidence: `agent_runs/phase-02/PHASE_GATE_REPORT.md` and
-  `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`. A gate report recommends; it
-  does not decide (§7).
+- **Current phase:** 02 — Capability Registry and Skill Foundation. **Gate: CONDITIONAL PASS**, recorded by the Project Owner 2026-07-29. **One condition remains OPEN:** the independent review never ran — it terminated on an account monthly spend limit (`F-02-12`), so `agent_runs/phase-02/REVIEW_REPORT.md` does not exist. Tracked as `R-24`. **Phase 03 may be started by the owner** — an approved CONDITIONAL PASS satisfies its prerequisite — but it will build on Phase 02 work that nobody independent has checked. Routes to close the condition: `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`.
 - **Phase 02 installed, enabled, and authorized nothing** (`D-036`). No capability
   was invoked. No credential exists. Nothing outward-facing happened.
 - **The finding that changes how later phases must think:** this project's

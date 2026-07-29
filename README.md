@@ -8,7 +8,7 @@ Build a reliable, auditable marketing operations system for **Rough Draft Builde
 
 This package is a draft architecture and phased instruction set. It does not create production accounts, spend money, publish content, or deploy services without explicit approval.
 
-**As of 2026-07-29:** Phases 00 and 01 both **passed** their gates, recorded by the Project Owner with no conditions. **Phase 02 (Capability Registry and Skill Foundation) is complete and awaiting the owner's gate decision** — see `agent_runs/phase-02/PHASE_GATE_REPORT.md`. The project is an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
+**As of 2026-07-29:** Phases 00 and 01 both **passed** their gates, recorded by the Project Owner with no conditions. **Phase 02 (Capability Registry and Skill Foundation) passed its gate as a CONDITIONAL PASS**, recorded by the Project Owner 2026-07-29 — see `agent_runs/phase-02/PHASE_GATE_REPORT.md`. **One condition remains open:** the independent review never ran (`R-24`). The project is an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
 
 *(This paragraph previously said Phase 01 was awaiting a decision the owner had already recorded. Corrected by the Phase 02 Owner during the `F-01-09` staleness sweep.)*
 

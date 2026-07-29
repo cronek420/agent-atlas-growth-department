@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 00 | Decision Lock and Scope Control | ✅ Complete | **PASS** — recorded by owner 2026-07-28, no conditions |
 | 01 | Workspace, Repository, and Project Memory | ✅ Complete | **PASS** — recorded by owner 2026-07-29, no conditions |
-| 02 | Capability Registry and Skill Foundation | ⚠️ Deliverables complete 2026-07-29; **independent review did not run** (`F-02-12`) | ⏳ **AWAITING GATE DECISION** — recommendation is **CONDITIONAL PASS** |
+| 02 | Capability Registry and Skill Foundation | ✅ Complete 2026-07-29 | **CONDITIONAL PASS** — recorded by owner 2026-07-29. **Condition still open:** independent review never ran (`F-02-12`, `R-24`) |
 | 03–24 | — | Not started | — |
 
 No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 03 has not been started.** A gate report recommends; only the Project Owner decides.

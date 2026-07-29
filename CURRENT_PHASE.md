@@ -2,9 +2,27 @@
 
 **Phase number:** 02
 **Phase name:** Capability Registry and Skill Foundation
-**Status:** ⚠️ Deliverables complete — **independent review NOT completed** — ⏳ **AWAITING GATE DECISION** from the Project Owner
-**Gate recommendation:** **CONDITIONAL PASS**, on one condition an agent cannot discharge
+**Status:** ✅ **GATE DECISION RECORDED — CONDITIONAL PASS** (Project Owner, 2026-07-29)
+**Outstanding condition:** independent review of Phase 02 (see below) — **still open**
 **Last updated:** 2026-07-29
+
+---
+
+## ✅ Gate decision — CONDITIONAL PASS
+
+**Recorded by the Project Owner on 2026-07-29.** The owner was shown a CONDITIONAL PASS recommendation and recorded a CONDITIONAL PASS, accepting it.
+
+**The one named condition — still outstanding:**
+
+> **An independent review of Phase 02 must be completed by a party that authored no Phase 02 work (`D-006` / Architecture Rule 6), and its findings addressed or explicitly accepted.**
+
+`agent_runs/phase-02/REVIEW_REPORT.md` **does not exist.** The reviewer was assigned and terminated on an account monthly spend limit (`findings.md` `F-02-12`).
+
+**Phase 02's prerequisite obligation to Phase 03 is satisfied.** Phase 03's prerequisite is a PASS *or an approved CONDITIONAL PASS*, and this is an owner-approved CONDITIONAL PASS. Phase 03 may be started by the owner.
+
+**What the owner is accepting by choosing this, stated once and not re-argued.** The gate report recommended against exactly this option, on the grounds that the review would then be reviewing work a later phase has already built on. The owner has decided; it is recorded as given. The consequence carried forward is that **Phase 03 builds on Phase 02 work that nobody independent has checked**, and this project's own record (`F-00-05`, `F-01-08`, `F-02-11`) is that review is where the real defects surface. Tracked as `R-24` so it cannot quietly lapse.
+
+**How the condition gets closed:** four routes in `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`. The reviewer's full brief is preserved verbatim in `agent_runs/phase-02/PHASE_GATE_REPORT.md` § "Independent review — the brief that was issued", so the identical review can be re-run without reconstructing it. When it completes, record the outcome here and address or explicitly accept its findings.
 
 This file is **authoritative** for phase state. Where `CLAUDE.md` §13 or `MASTER_PLAN.md` disagree with it, this file wins.
 
