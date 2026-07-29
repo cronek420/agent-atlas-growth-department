@@ -63,7 +63,7 @@ summarized tersely. Blocking questions are the open questions from
 |---|---|---|---|---|
 | 00 | Decision Lock and Scope Control | **PASS (owner, 2026-07-28)** | `DECISIONS.md`, `OPEN_QUESTIONS.md`, `SCOPE.md`, `NON_GOALS.md`, `RISK_REGISTER.md`, `ACCEPTANCE_CRITERIA.md`, `CURRENT_PHASE.md` | — |
 | 01 | Workspace, Repository, and Project Memory | **PASS (owner, 2026-07-29)** | `CLAUDE.md`, `README.md`, `MASTER_PLAN.md`, `task_plan.md`, `findings.md`, `progress.md`, `DECISIONS.md`, `.gitignore`, `.env.example`, `docs/PROJECT_BOUNDARIES.md` | — |
-| 02 | Capability Registry and Skill Foundation | **NOT STARTED** — prerequisite satisfied | `CAPABILITY_REGISTRY.md`, `SKILL_INSTALLATION_PLAN.md`, `CONNECTOR_ACTIVATION_PLAN.md`, `CUSTOM_SKILL_BACKLOG.md`, `SKILL_SECURITY_POLICY.md`, `SKILL_TEST_PLAN.md` | — |
+| 02 | Capability Registry and Skill Foundation | **AWAITING GATE DECISION** — deliverables complete 2026-07-29; **independent review did not run** (`F-02-12`); recommendation **CONDITIONAL PASS** | `CAPABILITY_REGISTRY.md`, `SKILL_INSTALLATION_PLAN.md`, `CONNECTOR_ACTIVATION_PLAN.md`, `CUSTOM_SKILL_BACKLOG.md`, `SKILL_SECURITY_POLICY.md`, `SKILL_TEST_PLAN.md` — all six delivered | — (opened `Q-012`–`Q-017`; none blocked this gate) |
 | 03 | Governance, Security, Approval, and Autonomy Policies | NOT STARTED | `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`, `BUDGET_POLICY.md`, `PUBLISHING_POLICY.md`, `MESSAGING_POLICY.md`, `DATA_RETENTION_POLICY.md`, `AGENT_PERMISSION_MATRIX.md` | `Q-008` |
 | 04 | Data Contracts and State Model | NOT STARTED | `schemas/` — product, brand, content, campaign, approval, experiment, lead, alert; `architecture/STATE_MACHINE.md` | `Q-009` |
 | 05 | Google Drive Living-Document Control Center | NOT STARTED | `architecture/DRIVE_CONTROL_CENTER.md`, `templates/DRIVE_FOLDER_MAP.md`, `templates/SHEET_SCHEMAS.md`, `templates/DOC_TEMPLATES.md`, `schemas/managed-file.schema.json`, `runbooks/DRIVE_SYNC_RECOVERY.md` | **`Q-004` — `BLOCKED`** |
@@ -111,10 +111,26 @@ questions remain open; `Q-010` and `Q-011` were resolved by the owner 2026-07-28
 | `Q-007` | Which Rough-Draft-Builders-Club files are approved fact sources | UNRESOLVED — **may block Phase 06's start, not just its content** (see note) | 06 |
 | `Q-008` | Backup approver / accept single-approver SPOF | UNRESOLVED | 03, 15, 21 |
 | `Q-009` | Data-privacy handling for lead/contact data | UNRESOLVED | 04, 17, 18 |
+| `Q-012` | Which connected MCP connectors are actually authorized | UNRESOLVED | Accuracy of `docs/PROJECT_BOUNDARIES.md` §3; `R-21` |
+| `Q-013` | Change control over the machine-local capability surface | UNRESOLVED | Validity of `CAPABILITY_REGISTRY.md` at every later gate; `R-20` |
+| **`Q-014`** | **Which phase owns the scheduled-execution host** | UNRESOLVED — **most urgent of the six**; leaving it open silently reverses the owner-confirmed `D-019a` | **19**, plus the scheduled halves of 16, 20, 21, 24 |
+| `Q-015` | May the system send notifications to the Project Owner | UNRESOLVED | 19 (delivery), 21 (alerting) |
+| `Q-016` | Where Phase 04's fixtures live | UNRESOLVED | 04 |
+| `Q-017` | What Phase 03's "Policy conflicts tested" requires | UNRESOLVED | 03 |
 
 **`Q-004` requires owner action before Phase 05 can execute** against a real
 Drive folder; design work for Phase 05 can proceed, folder creation cannot.
 **`Q-001` should be answered before Phase 09.**
+
+**Added by Phase 02 (2026-07-29): `Q-014` should be answered soonest of the six new
+questions, and sooner than Phase 19.** It is not a scheduling detail. `README.md`
+names Google Cloud as the scheduled-automation platform, but **no phase prompt
+assigns it any deliverable** — the string appears zero times across all 25 files in
+`phase-prompts/`. Left open, the system degrades to owner-triggered manual runs,
+which reverses `D-019a` — a decision the owner actually made on 2026-07-28 — without
+anyone deciding to reverse it. A second gate compounds it: any hosted scheduler is
+metered, and spending is one of the nine approval-gated categories, so resolving
+*ownership* does not by itself unblock the capability. See `findings.md` `F-02-08`.
 
 ### `Q-007` may be closer to `BLOCKED` than its status suggests
 
@@ -140,7 +156,7 @@ Derived from the phase prompts' objectives, deliverables, and pass conditions.
 |---|---|---|---|
 | **Decisions locked** | 00 ✅ | Every material choice carries a status and an owner | Unknowns stay `UNRESOLVED`/`BLOCKED` (`D-008`) |
 | **Repository and memory exist** | 01 | Version control (`D-029`), boundaries, and the operating contract exist; nothing was recoverable before this (`R-19`) | No secrets committed. The private GitHub remote is planned, **not created** — owner action (`D-030`, `PROPOSED`) |
-| **Capabilities named, not enabled** | 02 | Skills and connectors are inspected and classified | "No unverified skill enabled"; risky skills excluded |
+| **Capabilities named, not enabled** | 02 ✅ | 141 capabilities classified; nothing installed, enabled, or authorized (`D-036`). **The milestone's own framing turned out to be incomplete:** the project's controls govern credentials it holds, while five classes of path reach external systems on borrowed authority (`F-02-03`) | "No unverified skill enabled" — held: zero capabilities invoked. 86 rows `PROHIBITED`, 69 `IRRELEVANT` |
 | **Policies become deterministic** | 03 | Approval, autonomy, security, and permission rules stop being prose and become rules | "Default is fail-closed"; all high-risk actions require approval |
 | **First machine-readable contracts** | 04 | First non-Markdown artifacts: eight JSON schemas plus the state machine | "No dependent implementation begins early" |
 | **First external system** | 05 | Google Drive — the first system outside this repository | **Currently `BLOCKED` on `Q-004`.** Operations restricted to one dedicated folder; no silent overwrite |
