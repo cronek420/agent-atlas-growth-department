@@ -102,6 +102,22 @@ Added by the Phase 02 Owner. Phase 00 and Phase 01 rows above are **unmodified**
 
 Every row below is `APPROVED_IMPL` — a reversible technical decision made by the phase owner inside the phase's delegated mandate, per the basis established in the Phase 01 section. **Nobody asked the owner about any of these.** None changes policy, scope, architecture, or any gate. Each states its reversal cost.
 
+### `D-040` — the Standing Operating Grant (owner-stated, 2026-07-29)
+
+**This is the only `APPROVED` row Phase 02 produced, and it was produced by the owner, not by me.** It is the first owner-stated authority change since `D-030`.
+
+| ID | Date | Decision | Status | Owner | Rationale | Evidence | Supersedes |
+|---|---|---|---|---|---|---|---|
+| D-040 | 2026-07-29 | A **Standing Operating Grant** is in force for a phase when the owner pastes it after `00_MASTER_START_HERE.md` and before the phase prompt. It adds latitude on reversible, inspectable, local work — free commit/push, committed tooling under `tools/`, local dev-dependency installs, in-mandate implementation choices, and correcting prior-phase files this phase falsified — and it **removes no prohibition**. It adds four process obligations: reserve review budget before spawning specialists and cap specialists at three; preflight against the named recurring-defect list; convert each finding into an executable check demonstrated to fail before its pass counts; derive shared numbers by script rather than transcription; maintain an append-only action ledger; write no completion record forward; and say so when the owner is wrong. **By its own terms it applies to one phase only** and must be re-pasted, or moved into `CLAUDE.md` by a separate owner decision. | APPROVED | Project Owner | **Owner-stated 2026-07-29**, in answer to a direct question about making phases more efficient, stopping recurring mistakes, increasing capability "without being able to do anything against me," and staying transparent. The grant's safety property is structural rather than dispositional: **everything it newly permits is reversible and visible in `git diff`**, so no added latitude can hide or stick. Its central efficiency lever is clause 3 — Phase 02's only real failure was spending its budget on five specialists and losing the reviewer to a spend limit. Its central correctness lever is clause 5: `F-01-04` was recorded as prose and recurred four times in Phase 02, which is the evidence that prose does not prevent recurrence. **Provenance is mixed and recorded as such:** the wording was drafted by the Phase 02 Owner and adopted by the owner; the authority is owner-stated, the language is agent-proposed. | `INTAKE_RECORD.md` § "Third intake round — 2026-07-29 — Standing Operating Grant" | — |
+
+**Three conflicts between the grant and existing decisions, raised rather than reconciled**, as the grant's own preamble requires:
+
+1. **Clause 1 (local dev dependency installs) vs. `D-036` (Phase 02 installs nothing).** The grant says it applies to "this phase," and this phase is 02. `D-036` is `APPROVED_IMPL` — a phase-owner decision — so an owner grant outranks it. **Moot in practice:** Phase 02's deliverables are complete and none requires an install. No install was performed. Phase 04 is the first phase that will actually need one (`SKILL_INSTALLATION_PLAN.md` §4.4, `Q-016`).
+2. **Clause 3 (cap specialists at three) vs. what Phase 02 did (five).** Retrospective; no remedial action possible. It is also a direct description of Phase 02's failure mode, which is presumably why it is in the grant.
+3. **Clause 7 (action ledger) cannot be satisfied for Phase 02.** The clause requires the ledger to be appended as work proceeds and **never reconstructed at the end**. Phase 02's work is finished, so an honest ledger for it cannot now exist — and manufacturing one would violate clause 7 and clause 8 simultaneously, and would be the `F-01-08` defect. **`ACTION_LEDGER.md` therefore begins with Phase 03.** Recorded rather than quietly skipped.
+
+---
+
 ### `D-027` is now partially discharged — recorded here, not rewritten
 
 `D-027` (Phase 00, status `UNRESOLVED`) records that no `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`, or `CAPABILITY_REGISTRY.md` exists. **`CAPABILITY_REGISTRY.md` now exists**, delivered by this phase.
@@ -119,7 +135,7 @@ The `D-027` row above is **left unmodified** — this register extends and never
 
 `D-027` therefore stays `UNRESOLVED` until Phase 03 closes the remaining three.
 
-**Phase 02 produced no `APPROVED` row, and that is deliberate.** Everything this phase found that would require owner authority — connector authentication state, change control over the capability surface, who owns the scheduled-execution host, whether the system may notify the owner — was recorded as an open question (`Q-012`–`Q-017`), not decided. An agent may not widen its own boundary (`docs/PROJECT_BOUNDARIES.md` §7.2).
+**Phase 02 produced no `APPROVED` row of its own, and that is deliberate.** (`D-040` below carries `APPROVED` because the **owner** stated it on 2026-07-29, after the gate report was drafted — it is not a decision this phase made for itself.) Everything this phase found that would require owner authority — connector authentication state, change control over the capability surface, who owns the scheduled-execution host, whether the system may notify the owner — was recorded as an open question (`Q-012`–`Q-017`), not decided. An agent may not widen its own boundary (`docs/PROJECT_BOUNDARIES.md` §7.2).
 
 | ID | Date | Decision | Status | Owner | Rationale | Evidence | Supersedes |
 |---|---|---|---|---|---|---|---|

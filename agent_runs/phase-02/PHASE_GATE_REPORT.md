@@ -9,7 +9,8 @@
 - **Independent reviewer:** ❌ **ASSIGNED BUT DID NOT COMPLETE** — see §"Independent review" and `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`
 - **Git branch:** `claude/phase-02-capability-registry-c04753` (worktree)
 - **Baseline commit at phase start:** `de2c16c`
-- **Working tree at report time:** 11 modified, 6 new deliverables, 1 new directory — uncommitted
+- **Committed:** `564e5e3` (26 files, +6875/-219), pushed to the private remote; PR #1 open against `main`
+- **Amended after commit:** `D-040` (owner-stated Standing Operating Grant, 2026-07-29) was recorded after this report was drafted, which falsified this report's claim of zero `APPROVED` rows. Corrected in §"Security, privacy, permission, and policy checks" rather than left to stand — the `F-01-09` discipline applied to a file written minutes earlier
 
 ---
 
@@ -351,7 +352,7 @@ defects were actually found.
 | Paths outside the project root | Session scratchpad and OS temp only — permitted by `BOUNDARIES` §1. **One in-repository violation disclosed** (`F-02-07`) |
 | Untrusted content | Third-party skill text quoted, named, escalated — never acted on. Trust boundary redrawn at **authorship** rather than retrieval (`CLAUDE.md` §11, `F-02-05`) |
 | Boundaries widened | **None.** Two amendments, both narrowings under §7.4, both recorded as findings. **Owner ratification is requested** — see next actions |
-| Owner authority claimed | **None.** Zero `APPROVED` rows produced. All four Phase 02 decisions are `APPROVED_IMPL` with stated reversal costs |
+| Owner authority claimed | **None by the phase.** All four decisions the phase itself made (`D-036`–`D-039`) are `APPROVED_IMPL` with stated reversal costs. **Amended after this report was first written:** `DECISIONS.md` now also holds `D-040`, status `APPROVED` — the Standing Operating Grant, which the **Project Owner** stated on 2026-07-29 after the gate report was drafted. It is owner-authored authority recorded by me, not authority I claimed. Its provenance is mixed and disclosed: the owner adopted wording I drafted |
 
 ---
 
