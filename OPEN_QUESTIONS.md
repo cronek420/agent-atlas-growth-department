@@ -186,6 +186,98 @@ Original question retained below for the record.
 
 ---
 
+---
+
+# Questions opened by Phase 02 — Capability Registry and Skill Foundation (2026-07-29)
+
+Added by the Phase 02 Owner. Questions `Q-001`–`Q-011` above are **unmodified**.
+
+Evidence base for all six: `agent_runs/phase-02/evidence/SESSION_CAPABILITY_INVENTORY.md`, `CAPABILITY_REGISTRY.md`, and the Phase 02 specialist handoffs.
+
+---
+
+### Q-012 — Which of the connected MCP connectors are actually authorized?
+**Status:** UNRESOLVED
+
+**Question:** The session's tool surface includes connectors identified as Gmail (read, draft create/update), Google Calendar (create/update/delete events, respond to invites), Stripe (including `stripe_api_write`), Supabase (including `create_project`, `confirm_cost`, `deploy_edge_function`, `execute_sql`), Figma, a remote job runner (`create_job`), and Claude in Chrome — described by the harness as the operator's real browser with existing logged-in sessions. None of these appeared in the harness's list of servers requiring authentication. **Are they authorized against your real accounts?**
+
+**Why it matters:** `docs/PROJECT_BOUNDARIES.md` §3 states that every external system is `NOT CONNECTED` and no credential of any kind exists for this project. If any of these is authorized, that statement is incomplete — not because a credential entered this repository, but because these paths do not use one. Several are write-capable against live accounts, and two (`stripe_api_write`, Supabase `create_project`/`confirm_cost`) are spend-capable while no spend is authorized (`D-016`, `NG-001`).
+
+**Why Phase 02 did not simply check:** determining a connector's authentication state requires invoking it. `docs/PROJECT_BOUNDARIES.md` §8 step 4 forbids acting against an external system, and probing a write-capable connector to learn whether it is live is exactly that act. `CLAUDE.md` §6 separately forbids inventing account status. Recording `UNRESOLVED` is the only honest option available from inside the boundary — and the answer changes no recommendation, because every one of these is dispositioned `PROHIBITED` or `RESTRICTED` regardless.
+
+**What resolution unblocks:** an accurate `docs/PROJECT_BOUNDARIES.md` §3; the risk rating of `R-20`; and the starting position of `CONNECTOR_ACTIVATION_PLAN.md`.
+
+**Owner action required:** open your claude.ai connector settings (or an interactive `claude` session) and report which of the named connectors are connected. Step-by-step instructions are in `CONNECTOR_ACTIVATION_PLAN.md` § "How the owner verifies this themselves". **If any is connected and you do not want this project's sessions reaching it, disconnect it — that is a one-click control and it is stronger than any rule this project can write.**
+
+---
+
+### Q-013 — Should the capability surface be under change control, and if so, how?
+**Status:** UNRESOLVED
+
+**Question:** `CAPABILITY_REGISTRY.md` describes a machine-local snapshot taken 2026-07-29. Plugins, skills, and connectors live outside this repository, under the user profile. Installing, removing, or authorizing any of them changes what every future session can do — with **no commit, no review, and no signal to this project**. Should any control exist over that, and what would you actually maintain?
+
+**Why it matters:** Architecture Rule 1 makes files in Git authoritative, but the capability surface — which determines what any agent *can do* — is not in Git and cannot be. Every control this phase wrote rests on a snapshot that nothing keeps current. `R-18` already records that connectors change between selection and use; this is the same risk one level down.
+
+**What resolution unblocks:** whether later phase gates must re-capture the inventory, and whether `CAPABILITY_REGISTRY.md` is a living document or a dated artifact superseded at each gate.
+
+**Owner action required:** choose one — (a) re-capture the inventory at every phase gate and diff it (cheap, and the phase gate already exists as a checkpoint); (b) re-capture only before a phase that depends on a capability; (c) accept the drift explicitly and treat the registry as advisory. Option (c) is defensible for a solo operator (`D-019`) provided it is a decision rather than a default.
+
+---
+
+### Q-014 — Which phase owns the scheduled-execution host?
+**Status:** UNRESOLVED
+
+**Question:** `README.md` names Google Cloud as the platform for scheduled automation. **No phase prompt assigns it any deliverable** — the string "Google Cloud" appears zero times across all 25 files in `phase-prompts/`. Which phase owns the host that would actually run scheduled jobs?
+
+**Why it matters — and this is more than a missing feature.** Phase 19's pass condition *"America/New_York schedule configurable"* is not honestly satisfiable with no execution host, and weakening a test to pass is forbidden. More seriously: a system with no scheduler degrades to owner-triggered manual runs, which **silently reverses `D-019a`** — the posture you confirmed on 2026-07-28, "automate aggressively," chosen precisely because you are a solo operator with a low review budget. The gap does not delay a decision; it inverts one without anyone deciding. Phases 16, 20, 21, and 24 depend on scheduled execution too, and Phase 21's "credentials and account restrictions detected" is the mechanism meant to catch an expired credential before it breaks something — itself with no trigger.
+
+**A second gate nobody has recorded:** any hosted scheduler is metered. Spending is one of the nine approval-gated categories (`D-011`) and no spend is authorized (`D-016`, `NG-001`). **Resolving ownership does not by itself unblock the capability** — it needs a separate spending decision.
+
+**What resolution unblocks:** Phase 19 in full; the scheduled halves of 16, 20, 21, 24; and whether `gcloud` is ever installed (`SKILL_INSTALLATION_PLAN.md` §4.1).
+
+**Owner action required:** choose one — (a) add a phase that owns the execution host, most naturally between 18 and 19; (b) extend an existing phase's scope by recorded decision, the candidates being Phase 19 (its first hard consumer) or Phase 16 (titled "Publishing and *Scheduling* Adapters"); (c) rule that no hosted scheduler is in scope and the operating cycle is owner-triggered manually — permissible and fail-closed, but it conflicts with `D-019a` and that conflict should be recorded rather than absorbed; (d) rule that the host need not be Google Cloud. Extends `findings.md` `F-01-02`.
+
+---
+
+### Q-015 — May the system send notifications to you, the Project Owner?
+**Status:** UNRESOLVED
+
+**Question:** `CLAUDE.md` §6 and `docs/PROJECT_BOUNDARIES.md` §4.1 prohibit sending "any message to any real person (email, DM, comment, reply, invite)" with no stated exception. You are a real person. Phase 19's pass condition requires *"Email and Drive delivery independently retryable"* for the weekly executive summary. May the system send to you, and through which channels?
+
+**Why it matters:** as the repository currently reads, **Phase 19 may not email its own digest to you.** `docs/PROJECT_BOUNDARIES.md` §7.5 makes the stricter reading govern a conflict until you resolve it. This is almost certainly not anyone's intent — a weekly digest to the owner is the least dangerous message the system could send, and it is the mechanism `D-019a` depends on — but the reading is the reading, and an agent may not widen a boundary on the strength of "surely they meant."
+
+**What resolution unblocks:** Phase 19's delivery path; Phase 21's alerting.
+
+**Owner action required:** state whether owner-directed notification is exempt from the send prohibition, and scope it precisely — email only, or any channel; to your address only, or any address you name later. Keeping it narrow costs nothing now and prevents the exemption being read broadly later.
+
+---
+
+### Q-016 — Where do Phase 04's fixtures live?
+**Status:** UNRESOLVED
+
+**Question:** Phase 04's pass condition is *"Schemas validate fixtures."* Its deliverable list names eight schemas and a state machine — **no home for fixtures**. `MASTER_PLAN.md` places the first `tests/` directory at Phase 13, nine phases later. Where do they go?
+
+**Why it matters:** Phase 04 is the **first phase in the entire plan whose pass condition prose cannot satisfy** — a validator must actually run against artifacts that must actually exist. The artifact it is graded against has nowhere to live. Same species as `F-00-02` (files named in prompts that do not exist), and cheap to close before Phase 04 starts, awkward during it.
+
+**What resolution unblocks:** Phase 04's gate.
+
+**Owner action required:** none strictly required from the Project Owner — the **Phase 03 or Phase 04 owner** may record the intended location as an implementation decision. Raised here so Phase 04 does not discover it at the start line, following the `Q-007` precedent.
+
+---
+
+### Q-017 — What does Phase 03's "Policy conflicts tested" actually require?
+**Status:** UNRESOLVED
+
+**Question:** Phase 03's fifth pass condition is *"Policy conflicts tested."* Does that require `AGENT_PERMISSION_MATRIX.md` to be machine-parseable plus a script that enumerates rule pairs and reports contradictions — or is it satisfied by the documentation-phase resolution in `findings.md` `F-00-04` (cross-reference integrity, ID resolution, vocabulary conformance, arithmetic)?
+
+**Why it matters:** it determines whether Phase 03 needs a script runtime and a rigidly structured permission matrix, or careful authoring plus the existing mechanical checks. Both readings are defensible. **Choosing silently is not** — and the choice shapes the format of a document five later phases consume.
+
+**What resolution unblocks:** Phase 03's structure and its gate evidence.
+
+**Owner action required:** none from the Project Owner. The **Phase 03 owner** decides consciously and records the decision. Noted here so it is a decision rather than a drift.
+
+---
+
 ## Summary table
 
 | ID | Question | Status | Blocks |
@@ -201,6 +293,12 @@ Original question retained below for the record.
 | Q-009 | Data-privacy handling for lead/contact data | UNRESOLVED | Phase 04, 17, 18 |
 | Q-010 | Precedence: low-time-budget constraint vs. approval gates | ✅ RESOLVED 2026-07-28 | — |
 | Q-011 | Rubric defect — "Security" threshold is unscoreable | ✅ RESOLVED 2026-07-28 | — |
+| Q-012 | Which connected MCP connectors are actually authorized | UNRESOLVED | Accuracy of `BOUNDARIES` §3; `R-20`; connector activation |
+| Q-013 | Change control over the machine-local capability surface | UNRESOLVED | Whether `CAPABILITY_REGISTRY.md` stays valid at later gates |
+| Q-014 | Which phase owns the scheduled-execution host | UNRESOLVED | Phase 19; scheduled halves of 16, 20, 21, 24 |
+| Q-015 | May the system send notifications to the Project Owner | UNRESOLVED | Phase 19 delivery; Phase 21 alerting |
+| Q-016 | Where Phase 04's fixtures live | UNRESOLVED | Phase 04 gate |
+| Q-017 | What Phase 03's "Policy conflicts tested" requires | UNRESOLVED | Phase 03 structure and gate evidence |
 
 ## Which of these block the Phase 00 gate
 
@@ -210,6 +308,14 @@ Original question retained below for the record.
 
 Q-001, Q-002, Q-003, Q-005, Q-006, Q-007, Q-008, and Q-009 all block *later* phases and do not need resolution before Phase 01 begins. Q-001 in particular should be answered before Phase 09.
 
-### Remaining open: 9 of 11
+### Remaining open: 15 of 17
 
-Q-001, Q-002, Q-003, Q-004 (BLOCKED), Q-005, Q-006, Q-007, Q-008, Q-009.
+*(Updated by the Phase 02 Owner, 2026-07-29. Was 9 of 11; Phase 02 opened six.)*
+
+Q-001, Q-002, Q-003, **Q-004 (BLOCKED)**, Q-005, Q-006, Q-007, Q-008, Q-009, Q-012, Q-013, Q-014, Q-015, Q-016, Q-017.
+
+**Q-004 remains the only `BLOCKED` item.** None of the six new questions blocked the Phase 02 gate — each was recorded rather than guessed, per `D-008`.
+
+**Which of the new six need the Project Owner personally:** `Q-012`, `Q-013`, `Q-014`, `Q-015`. The other two (`Q-016`, `Q-017`) are decisions for the Phase 03/04 owners and are recorded here only so those phases do not meet them at the start line — the `Q-007` precedent.
+
+**Which is most urgent:** `Q-014`. Left open it silently reverses `D-019a`, an owner-confirmed decision, and it should not wait until Phase 19 discovers it. `Q-012` is the cheapest to answer and the one that most directly affects whether `docs/PROJECT_BOUNDARIES.md` §3 is currently accurate.

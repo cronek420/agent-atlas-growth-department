@@ -6,12 +6,51 @@
 |---|---|---|---|
 | 00 | Decision Lock and Scope Control | ✅ Complete | **PASS** — recorded by owner 2026-07-28, no conditions |
 | 01 | Workspace, Repository, and Project Memory | ✅ Complete | **PASS** — recorded by owner 2026-07-29, no conditions |
-| 02 | Capability Registry and Skill Foundation | ⏸️ Not started — prerequisite satisfied, awaiting owner to paste the phase prompt | — |
+| 02 | Capability Registry and Skill Foundation | ✅ Complete 2026-07-29 | **CONDITIONAL PASS** — recorded by owner 2026-07-29. **Condition still open:** independent review never ran (`F-02-12`, `R-24`) |
 | 03–24 | — | Not started | — |
 
-No phase may auto-start the next (Architecture Rule 7 / `D-007`). Phase 02's prerequisite gate is now satisfied, but Phase 02 begins only when the owner manually starts it. **Phase 02 has not been started.**
+No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 03 has not been started.** A gate report recommends; only the Project Owner decides.
 
 **Post-gate (2026-07-29):** the Project Owner created the private GitHub remote (`D-030`). All commits are mirrored off-machine and **`R-19` is now `MITIGATED`** — the data-loss risk that was live through the entirety of Phases 00 and 01 is closed. Ten files asserting the old "local-only" state were reconciled in the same pass, deliberately applying the `F-01-09` lesson.
+
+---
+
+## Phase 02 — Capability Registry and Skill Foundation — 2026-07-29
+
+Run ID `phase-02-2026-07-29-a`. Phase owner: Atlas Orchestrator (Phase 02).
+
+**Objective:** Inspect, classify, install, or specify the smallest safe skill and connector set required for later phases.
+
+**This is a record of what happened, not a plan.** Written after the work, per `F-01-08`.
+
+### What was done
+
+1. Read every governing file; confirmed the Phase 01 gate is a recorded unconditional `PASS`, satisfying the prerequisite.
+2. Inspected git: clean tree, 7 commits, private remote live.
+3. Captured the session capability surface to `agent_runs/phase-02/evidence/SESSION_CAPABILITY_INVENTORY.md` — the phase's factual base, captured once by the phase owner so every specialist analysed the same fixed evidence rather than each producing a divergent one.
+4. Ran four specialists across two dependency-ordered waves. Wave 1 (**Skill Auditor** on supply ∥ **Agent Architecture Specialist** on demand) was genuinely independent — the demand analyst was forbidden to read the inventory, which is what made the parallelism real rather than convenient (`F-00-07`). Wave 2 (**Security Reviewer** ∥ **License and Provenance Reviewer** ∥ architecture second pass) all consumed the phase-owner-accepted registry and none consumed another's output.
+5. Integrated centrally: accepted the registry after two structural corrections, applied the Security Reviewer's disposition changes, reconciled counts across five files.
+6. Ran mechanical validation **before** independent review (`F-00-04`), with every checker demonstrated to go red before any green was believed (`F-01-04`).
+7. Performed the `F-01-09` sweep — enumerated what this phase made untrue in earlier phases' files and fixed it.
+
+### Deliverables — all six
+
+`CAPABILITY_REGISTRY.md` · `SKILL_SECURITY_POLICY.md` · `CONNECTOR_ACTIVATION_PLAN.md` · `SKILL_INSTALLATION_PLAN.md` · `CUSTOM_SKILL_BACKLOG.md` · `SKILL_TEST_PLAN.md`
+
+### What was found
+
+- **141 capabilities classified.** 23 `PERMITTED`, 31 `RESTRICTED`, 86 `PROHIBITED`, 1 `UNRESOLVED`. 69 are `IRRELEVANT` to a marketing-operations project. Nothing sits above `DISABLED` on the maturity ladder.
+- **The central finding (`F-02-03`):** this project's external-access controls govern *credentials it holds*; five classes of path reach external systems on *borrowed authority*. A control that asks "does this project hold a credential?" cannot see any of them.
+- Four new risks (`R-20`–`R-23`) in a new Capability-Surface category. Six new questions (`Q-012`–`Q-017`).
+- Two conflicts surfaced from the plan itself: Phase 19 may not email its own digest to the owner as the rules currently read (`F-02-09`), and Phase 04 is graded against fixtures that have nowhere to live (`F-02-10`).
+
+### What was NOT done, deliberately
+
+**Nothing was installed, enabled, authenticated, upgraded, or invoked** (`D-036`). No skill was called, no `ToolSearch` issued, no connector touched, no credential created, no external system contacted, no file written outside the project root. The authentication state of the connected connectors was **not probed**, because probing a write-capable connector to learn whether it is live is exactly the act `docs/PROJECT_BOUNDARIES.md` §8 step 4 forbids — recorded as `Q-012` instead.
+
+### Disclosure
+
+The phase owner twice wrote a temporary file (`redtest_tmp.md`) into the repository root while red-testing a validation script, contrary to `docs/PROJECT_BOUNDARIES.md` §1. Both were deleted; neither was staged; neither appears in git history. Caught by a specialist, not by the owner. Recorded as `F-02-07`.
 
 ---
 

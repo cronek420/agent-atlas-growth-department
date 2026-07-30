@@ -92,6 +92,35 @@ After the independent review downgraded two decisions that had been wrongly attr
 
 **Effect:** `D-028` resolved. No edit to `PROMPT_AND_BUILD_QUALITY_RUBRIC.md` is required; the governing document stays as written and the interpretation is recorded here. Applies to all phase gates 00–24.
 
+## Third intake round — 2026-07-29 — Standing Operating Grant
+
+Captured at the moment of receipt, before any deliverable cites it, per `findings.md` `F-00-06`. This is the **first owner-stated authority change since `D-030`**.
+
+**Context.** The owner asked what prompt would make phase execution more efficient, make recurring mistakes stop recurring, make the agent "more powerful without being able to do anything against me," and keep it transparent. A grant was drafted in response and the owner then **pasted it back**, with the instruction that it be pasted after `00_MASTER_START_HERE.md` and before the phase prompt.
+
+**Provenance note, stated plainly because it matters.** The grant text was **drafted by the Phase 02 Owner**, not composed by the owner from scratch. The owner adopted it. That makes its *authority* owner-stated, and its *wording* agent-drafted. Anyone auditing this should read the two facts together: the owner authorized latitude, using language an agent proposed. Recorded so no future phase mistakes agent-authored wording for owner-authored intent.
+
+**What the owner granted — verbatim in substance, by numbered clause:**
+
+| Clause | Grant |
+|---|---|
+| Preamble | Adds latitude on reversible local work; **removes no prohibition** in `CLAUDE.md` §6, `docs/PROJECT_BOUNDARIES.md`, or the nine gated categories. Where the grant and those files conflict, **those files win and the grant is wrong** |
+| 1 | Proceed without asking on: commit and push to the private remote at any point; create/commit/reuse tooling under `tools/`; install **local dev dependencies** into a project-local venv or `node_modules` when a deliverable needs one, recorded as `APPROVED_IMPL` with its uninstall command; make implementation choices in mandate; fix a prior-phase file this phase falsified, as a recorded correction |
+| 2 | Hard stops, unchanged and explicitly restated: spending money **or raising any spend or usage limit** or provisioning anything metered; publishing, sending, account creation, deploying, pricing or brand changes; authorizing/authenticating/enabling/invoking any capability not already `PERMITTED` in `CAPABILITY_REGISTRY.md`; ingesting anything from `Rough-Draft-Builders-Club` by any route; widening any boundary; starting the next phase; writing a secret anywhere |
+| 3 | **Budget review first.** State and hold back a review reserve before spawning any specialist. Cap specialists at three unless justified in `task_plan.md`. Prefer one agent doing sequential passes over two duplicating context. **If budget runs short, cut a specialist, never the reviewer** |
+| 4 | **Preflight** against the named recurring-defect list (`F-00-05`, `F-00-07`, `F-00-09`, `F-01-04`, `F-01-08`, `F-01-09`, `F-02-07`, `F-02-11`), one line each, none skipped |
+| 5 | **Turn every lesson into a check.** Each finding becomes an executable check under `tools/` or an explicit statement of why it is not mechanizable. Every check must be shown to **fail on seeded bad input** before any pass counts, with the red demonstration recorded beside the green |
+| 6 | **Derive, don't copy.** Any number appearing in more than one file is computed by a committed script at report time, never transcribed |
+| 7 | **Transparency ledger** at `agent_runs/phase-XX/ACTION_LEDGER.md`, appended as work proceeds and **never reconstructed at the end**. At the gate, volunteer what the owner might not expect, what could not be verified, and what would be done differently |
+| 8 | **No forward writing** of any status, progress, or completion record. Intentions belong in `task_plan.md` only |
+| 9 | **Say when the owner is wrong.** If the grant, a phase prompt, or an instruction conflicts with the architecture or would produce bad work, say so and proceed with the safer reading |
+
+**Scope, by the grant's own words: "applies to this phase only."** It is not a standing change to the operating contract. It must be re-pasted for each phase, or the durable parts must be moved into `CLAUDE.md` by a separate owner decision. Recorded as `D-040`.
+
+**Not granted, and not inferred:** nothing about connectors, credentials, spend, publishing, or `Rough-Draft-Builders-Club`. Clause 2 restates every prohibition and clause 1's install permission is explicitly limited to language packages, explicitly excluding "plugins, skills, connectors, or MCP servers."
+
+---
+
 ## What the owner did NOT provide
 
 No numeric targets, KPIs, budgets, dates, or deadlines. No account inventory. No brand asset locations. No Google Drive information. No approved file list from the Rough-Draft-Builders-Club repository. See `OPEN_QUESTIONS.md`.

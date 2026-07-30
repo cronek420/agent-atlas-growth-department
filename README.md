@@ -8,7 +8,11 @@ Build a reliable, auditable marketing operations system for **Rough Draft Builde
 
 This package is a draft architecture and phased instruction set. It does not create production accounts, spend money, publish content, or deploy services without explicit approval.
 
-**As of 2026-07-29:** Phase 00 (Decision Lock and Scope Control) passed its gate. **Phase 01 (Workspace, Repository, and Project Memory) is complete and awaiting the owner's gate decision** — see `agent_runs/phase-01/PHASE_GATE_REPORT.md`. The project is now an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
+**As of 2026-07-29:** Phases 00 and 01 both **passed** their gates, recorded by the Project Owner with no conditions. **Phase 02 (Capability Registry and Skill Foundation) passed its gate as a CONDITIONAL PASS**, recorded by the Project Owner 2026-07-29 — see `agent_runs/phase-02/PHASE_GATE_REPORT.md`. **One condition remains open:** the independent review never ran (`R-24`). The project is an initialized Git repository on branch `main` at `C:\Users\crone\Projects\agent-atlas-growth-department`.
+
+*(This paragraph previously said Phase 01 was awaiting a decision the owner had already recorded. Corrected by the Phase 02 Owner during the `F-01-09` staleness sweep.)*
+
+Phase 02 **installed nothing, enabled nothing, and authorized nothing** (`D-036`). It inventoried and classified 141 capabilities available to a Claude Code session on this machine, and found that this project's external-access controls govern *credentials it holds* while several available paths reach external systems using *borrowed authority* — the operator's logged-in browser, their Claude account, and connector grants held there (`findings.md` `F-02-03`). Nothing was invoked; every such path is prohibited by rule.
 
 The repository is backed up to a **private** GitHub remote — `cronek420/agent-atlas-growth-department`, created by the Project Owner on 2026-07-29 (`D-030`). `R-19`, the data-loss risk that was live through Phases 00 and 01, is now **MITIGATED**.
 

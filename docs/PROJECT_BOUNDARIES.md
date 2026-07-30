@@ -73,15 +73,100 @@ round a minor access down to "no access."
 named file list, recorded in `DECISIONS.md`. An agent may not nominate files for
 its own approval.
 
+### 2.1 The boundary is about content, not only about paths — narrowed 2026-07-29
+
+> **Amended by the Phase 02 Owner, 2026-07-29.** A **narrowing**, permitted and
+> encouraged by §7.4. Triggered by the Phase 02 Security Reviewer; recorded as
+> `F-02-02`.
+
+Everything above this subsection is written in terms of **filesystem paths**: read
+this path, do not list that path, disclose any stat of it. Phase 02's capability
+inventory found tools that return content **by provenance rather than by path** —
+they read prior session transcripts and prior agent trajectories, and take no path
+argument at all.
+
+So if the operator has ever run an agent session against
+`C:\Users\crone\Projects\Rough-Draft-Builders-Club`, that content is reachable
+through a tool call that touches no path this section names. The letter of the
+boundary would be satisfied while its entire purpose was defeated. Phase 01's
+`V-10a` attestation — which checks that no *write command targeted that path* —
+would not catch it either.
+
+**The narrowed rule, which governs:**
+
+> **No content originating from `Rough-Draft-Builders-Club` may enter this project
+> by any route** — filesystem read, directory listing, stat, session transcript,
+> agent trajectory, clipboard, screenshot, connector, search result, or any future
+> mechanism. The prohibition attaches to the **content and its origin**, not to the
+> access method.
+>
+> The approved-source set is still empty (`D-026`, `Q-007`), so this prohibits
+> everything today. If the owner later approves specific files, this rule narrows
+> to *those files by that named route* and no other.
+
+**The transferable lesson, which is larger than this one boundary:** a rule
+expressed as a mechanism can be satisfied by a different mechanism reaching the
+same result. Where the intent is that something must not be *known*, write the rule
+in terms of what may be known — not in terms of which door it came through. Phase
+03 should carry this into `SECURITY_POLICY.md` rather than re-deriving it.
+
 ---
 
 ## 3. External system boundaries
 
-**Every external system below is `NOT CONNECTED`.** No account, credential,
-token, API key, OAuth grant, service account, or connection of any kind exists
-for this project. No claim to the contrary may be made without evidence, and
-"evidence" means an owner statement recorded in `INTAKE_RECORD.md` or a
-credential the owner has provisioned — never an agent's inference.
+> **Amended by the Phase 02 Owner, 2026-07-29.** This section previously opened
+> *"Every external system below is `NOT CONNECTED`."* That sentence was **already
+> contradicted by its own table** — the GitHub row has read `CONNECTED` since
+> 2026-07-29, when Phase 01 updated the row and left the header. It was also
+> being read as a claim about **reachability**, which it never established. Both
+> are corrected below. This amendment only **narrows** (`§7.4`); it grants
+> nothing. Triggered by the Phase 02 Security Reviewer; recorded as `F-02-01`.
+
+### 3.1 `NOT CONNECTED` — what it means, precisely
+
+**`NOT CONNECTED` means: this project holds no credential for the system, and no
+connection has been authorized for it.** No account, token, API key, OAuth grant,
+or service account exists *in this project* for any row marked so. No claim to the
+contrary may be made without evidence, and "evidence" means an owner statement
+recorded in `INTAKE_RECORD.md` or a credential the owner has provisioned — never
+an agent's inference.
+
+**`NOT CONNECTED` does NOT mean unreachable.** This is the distinction that
+matters, and getting it wrong is an invalid inference from a true premise:
+
+> ❌ *"Stripe is `NOT CONNECTED`, therefore I cannot reach it, therefore loading
+> its tool is harmless."*
+
+The premise is true and the conclusion is false. Phase 02 found **five classes of
+path that reach external systems without using any credential this project holds
+or controls** — the operator's logged-in browser session, the operator's Claude
+account, connector grants held in the operator's account rather than here,
+harness-mediated network egress, and plugin-held credentials. Full enumeration:
+`CAPABILITY_REGISTRY.md` and `agent_runs/phase-02/handoffs/HANDOFF_SECURITY_REVIEWER.md`.
+
+**The governing formulation:**
+
+> **This project's controls govern the credentials it holds. Its exposure is
+> governed by the authority it borrows.**
+
+Every prohibition in this section still binds. What changed is the *justification*:
+a row is prohibited because the rule says so, **never** because it is assumed
+unreachable.
+
+### 3.2 The second axis — reachability
+
+Each row below carries `NOT CONNECTED` in the credential sense above. Where a
+credential-free path exists, it is named. `UNRESOLVED` means Phase 02 could not
+determine it without invoking the connector, which §8 step 4 forbids — see
+`Q-012`, which asks the owner to check and report.
+
+| Reachable without a project-held credential? | Systems |
+|---|---|
+| **YES** | Anything reachable through the operator's logged-in browser session, the operator's Claude account, or a plugin's own credentials |
+| **UNRESOLVED** | Every connector-backed server in `CAPABILITY_REGISTRY.md` §C whose authorization state is unknown — Stripe, Supabase, Gmail, Google Calendar, Figma, the remote job runner, and Claude in Chrome (`Q-012`) |
+| **NO** | Systems with no observed connector and no browser-reachable surface |
+
+### 3.3 The table
 
 | System | Current status | Phase that owns it | Prohibited today |
 |---|---|---|---|

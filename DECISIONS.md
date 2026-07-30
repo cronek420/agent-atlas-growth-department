@@ -96,6 +96,56 @@ Rows using this basis carry the **distinct status token `APPROVED_IMPL`** — ne
 
 ---
 
+# Phase 02 — Capability Registry and Skill Foundation (2026-07-29)
+
+Added by the Phase 02 Owner. Phase 00 and Phase 01 rows above are **unmodified**; this register extends rather than overwrites.
+
+Every row below is `APPROVED_IMPL` — a reversible technical decision made by the phase owner inside the phase's delegated mandate, per the basis established in the Phase 01 section. **Nobody asked the owner about any of these.** None changes policy, scope, architecture, or any gate. Each states its reversal cost.
+
+### `D-040` — the Standing Operating Grant (owner-stated, 2026-07-29)
+
+**This is the only `APPROVED` row Phase 02 produced, and it was produced by the owner, not by me.** It is the first owner-stated authority change since `D-030`.
+
+| ID | Date | Decision | Status | Owner | Rationale | Evidence | Supersedes |
+|---|---|---|---|---|---|---|---|
+| D-040 | 2026-07-29 | A **Standing Operating Grant** is in force for a phase when the owner pastes it after `00_MASTER_START_HERE.md` and before the phase prompt. It adds latitude on reversible, inspectable, local work — free commit/push, committed tooling under `tools/`, local dev-dependency installs, in-mandate implementation choices, and correcting prior-phase files this phase falsified — and it **removes no prohibition**. It adds four process obligations: reserve review budget before spawning specialists and cap specialists at three; preflight against the named recurring-defect list; convert each finding into an executable check demonstrated to fail before its pass counts; derive shared numbers by script rather than transcription; maintain an append-only action ledger; write no completion record forward; and say so when the owner is wrong. **By its own terms it applies to one phase only** and must be re-pasted, or moved into `CLAUDE.md` by a separate owner decision. | APPROVED | Project Owner | **Owner-stated 2026-07-29**, in answer to a direct question about making phases more efficient, stopping recurring mistakes, increasing capability "without being able to do anything against me," and staying transparent. The grant's safety property is structural rather than dispositional: **everything it newly permits is reversible and visible in `git diff`**, so no added latitude can hide or stick. Its central efficiency lever is clause 3 — Phase 02's only real failure was spending its budget on five specialists and losing the reviewer to a spend limit. Its central correctness lever is clause 5: `F-01-04` was recorded as prose and recurred four times in Phase 02, which is the evidence that prose does not prevent recurrence. **Provenance is mixed and recorded as such:** the wording was drafted by the Phase 02 Owner and adopted by the owner; the authority is owner-stated, the language is agent-proposed. | `INTAKE_RECORD.md` § "Third intake round — 2026-07-29 — Standing Operating Grant" | — |
+
+**Three conflicts between the grant and existing decisions, raised rather than reconciled**, as the grant's own preamble requires:
+
+1. **Clause 1 (local dev dependency installs) vs. `D-036` (Phase 02 installs nothing).** The grant says it applies to "this phase," and this phase is 02. `D-036` is `APPROVED_IMPL` — a phase-owner decision — so an owner grant outranks it. **Moot in practice:** Phase 02's deliverables are complete and none requires an install. No install was performed. Phase 04 is the first phase that will actually need one (`SKILL_INSTALLATION_PLAN.md` §4.4, `Q-016`).
+2. **Clause 3 (cap specialists at three) vs. what Phase 02 did (five).** Retrospective; no remedial action possible. It is also a direct description of Phase 02's failure mode, which is presumably why it is in the grant.
+3. **Clause 7 (action ledger) cannot be satisfied for Phase 02.** The clause requires the ledger to be appended as work proceeds and **never reconstructed at the end**. Phase 02's work is finished, so an honest ledger for it cannot now exist — and manufacturing one would violate clause 7 and clause 8 simultaneously, and would be the `F-01-08` defect. **`ACTION_LEDGER.md` therefore begins with Phase 03.** Recorded rather than quietly skipped.
+
+---
+
+### `D-027` is now partially discharged — recorded here, not rewritten
+
+`D-027` (Phase 00, status `UNRESOLVED`) records that no `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`, or `CAPABILITY_REGISTRY.md` exists. **`CAPABILITY_REGISTRY.md` now exists**, delivered by this phase.
+
+The `D-027` row above is **left unmodified** — this register extends and never rewrites history, and the row was true when written. What changed is recorded here:
+
+| `D-027` component | State after Phase 02 |
+|---|---|
+| `CAPABILITY_REGISTRY.md` | ✅ **Delivered** 2026-07-29 (Phase 02) |
+| `SECURITY_POLICY.md` | ❌ Still absent — Phase 03 |
+| `APPROVAL_POLICY.md` | ❌ Still absent — Phase 03 |
+| `AUTONOMY_POLICY.md` | ❌ Still absent — Phase 03 |
+
+**`D-027`'s operative rule is unchanged and still binds in full: no credential may be introduced into this project before `SECURITY_POLICY.md` exists.** `SKILL_SECURITY_POLICY.md` is a Phase 02 deliverable scoped to *which capabilities may be used*; it is **not** `SECURITY_POLICY.md` and does not discharge that precondition. A phase that needs a credential before Phase 03 delivers is blocked and must say so.
+
+`D-027` therefore stays `UNRESOLVED` until Phase 03 closes the remaining three.
+
+**Phase 02 produced no `APPROVED` row of its own, and that is deliberate.** (`D-040` below carries `APPROVED` because the **owner** stated it on 2026-07-29, after the gate report was drafted — it is not a decision this phase made for itself.) Everything this phase found that would require owner authority — connector authentication state, change control over the capability surface, who owns the scheduled-execution host, whether the system may notify the owner — was recorded as an open question (`Q-012`–`Q-017`), not decided. An agent may not widen its own boundary (`docs/PROJECT_BOUNDARIES.md` §7.2).
+
+| ID | Date | Decision | Status | Owner | Rationale | Evidence | Supersedes |
+|---|---|---|---|---|---|---|---|
+| D-036 | 2026-07-29 | Phase 02 **installs nothing, enables nothing, authenticates nothing, and upgrades nothing.** The phase objective's "install, or specify" is read as a genuine disjunction and resolved to *specify*. `gcloud`, `docker`, and `pwsh` remain absent by decision rather than by omission. | APPROVED_IMPL | Phase 02 Owner (implementation) | Nothing between Phase 03 and Phase 15 requires a capability not already present — Phase 03 needs only Markdown authoring and local execution, both in use since Phase 01. Installing `gcloud` would imply Google Cloud is the scheduled-automation host, which **no phase owns** (`Q-014`) and which is the owner's call, not an install side effect. "No unverified skill enabled" is this phase's first pass condition, and nothing here has been verified by use because verifying by use is the prohibited act for anything touching an external system. Reversal cost: **zero** — no machine state changed, so there is nothing to undo. Reversing means executing a specification in `SKILL_INSTALLATION_PLAN.md` §4 when a phase needs it. | `SKILL_INSTALLATION_PLAN.md`; `README.md` § "Verified environment"; `findings.md` F-01-02; `agent_runs/phase-02/handoffs/HANDOFF_AGENT_ARCHITECTURE_SPECIALIST.md` §3 | — |
+| D-037 | 2026-07-29 | `CAPABILITY_REGISTRY.md` adopts a **use-disposition vocabulary** — `PERMITTED` · `RESTRICTED` · `PROHIBITED` · `UNRESOLVED` — as a third axis alongside the `D-010` maturity ladder and the `CLAUDE.md` §3 implementation class. It is a **third axis, not a replacement for either**, and is scoped to the capability registry. | APPROVED_IMPL | Phase 02 Owner (implementation) | Neither existing vocabulary answers "may this project use this today". The ladder describes a capability's *own* maturity; the implementation class describes whether it is built. A skill can be `IMPLEMENTED` and still prohibited here (`adspirer` works; paid advertising is not authorized). Conflating the axes was the exact defect `CLAUDE.md` §5 was written to prevent. Proposed by the Skill Auditor and accepted after review. Reversal cost: one column deleted from one file; no other document depends on the tokens. | `CAPABILITY_REGISTRY.md` § "Vocabularies"; `CLAUDE.md` §5; `D-010` | — |
+| D-038 | 2026-07-29 | The registry's `Ladder` column may carry the sentinel token `NOT_PRODUCTION_FACING` for a capability the `D-010` ladder does not govern — one acting only on this project's own files inside the project root, unable to publish, send, spend, deploy, or reach an external system. **This does not extend, reorder, or add a stage to `D-010`.** | APPROVED_IMPL | Phase 02 Owner (implementation) | `D-010` governs *production-facing* capabilities. Recording `DISABLED` for `Read` would be false — `Read` is in active use — and placing it on the ladder at all is a category error. A sentinel keeps the column machine-readable without misstating either the tool or the ladder. 55 of 141 rows use it. Reversal cost: a find-and-replace in one file, plus choosing what the column should say instead. **Risk if wrong:** a future reader could mistake the sentinel for a ladder stage; mitigated by the explicit statement in the registry's own vocabulary section. | `CAPABILITY_REGISTRY.md` § "Axis 1"; `D-010`; `CLAUDE.md` §3 | — |
+| D-039 | 2026-07-29 | `CAPABILITY_REGISTRY.md` is a **dated snapshot of machine-local state, not a property of this repository.** It must be re-captured before any later phase relies on it, and it carries that warning in its own opening section. | APPROVED_IMPL | Phase 02 Owner (implementation) | Plugins, skills, and connectors live under the user profile, outside the project root, which `docs/PROJECT_BOUNDARIES.md` §1 places out of bounds. They change with no commit, no review, and no signal to this project — so the registry is stale the moment the operator installs or authorizes anything, and **nothing here would detect it**. Recording the registry as authoritative would assert version-controlled status for state that is not version-controlled, contradicting Architecture Rule 1. Tracked as `R-20`; the durable answer is `Q-013` and belongs to the owner. Reversal cost: none — this is a statement of fact about the artifact, not a constraint on anything. | `CAPABILITY_REGISTRY.md` § "READ THIS BEFORE USING THE TABLES"; `docs/PROJECT_BOUNDARIES.md` §1; `R-18`, `R-20`; `Q-013` | — |
+
+---
+
 ## Notes on scope of this register — Phase 00 rows (D-001 – D-028)
 
 *Applies to the Phase 00 table at the top of this file. Phase 01's own notes are in the Phase 01 section above.*
