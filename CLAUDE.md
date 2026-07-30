@@ -210,15 +210,21 @@ report recommends; it does not decide. Silence is never consent.
 | `CUSTOM_SKILL_BACKLOG.md` | Seven proposed custom skills with full contracts including negative contracts. All `PROPOSED`, all `DISABLED`, none built |
 | `SKILL_TEST_PLAN.md` | Trigger tests distinguishing must-fire / must-not-fire / **must-not-pass**, each carrying a mandatory red-mutation field |
 
-Files named by phase prompts but **still not existing** (`D-027`, `F-00-02`):
-`SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md` — all Phase 03.
-Do not author them early (`D-035`); do not pretend they exist. Phase 01 records the
-*mechanics* of secrets handling; Phase 02 records *capability* policy; Phase 03
-records the rest.
+### Phase 03 deliverables — these now exist (2026-07-30)
 
-**`SKILL_SECURITY_POLICY.md` is not `SECURITY_POLICY.md`.** The first governs which
-capabilities may be used; the second is Phase 03's, and `D-027`'s rule stands
-unchanged — **no credential may be introduced before `SECURITY_POLICY.md` exists.**
+| File | Purpose |
+|---|---|
+| `SECURITY_POLICY.md` | Secrets lifecycle, incident response, access control, and — new — credential-free/borrowed-authority access (`F-02-03`) and the authorship-not-retrieval trust boundary (`F-02-05`) |
+| `APPROVAL_POLICY.md` | The nine gated categories, the approval state machine and its five invariants, `OWNER_ONLY` vs `APPROVAL_REQUIRED` (`D-043`), the interim owner-unavailability rule (`D-045`) |
+| `AUTONOMY_POLICY.md` | Operational definitions for all six maturity-ladder stages, promotion preconditions, composition with `CAPABILITY_REGISTRY.md`'s three axes (`D-048`) |
+| `BUDGET_POLICY.md` | The zero-budget statement and what counts as spending |
+| `PUBLISHING_POLICY.md`, `MESSAGING_POLICY.md` | "Publish"/"send" definitions, current-state `DENY`, preconditions chains |
+| `DATA_RETENTION_POLICY.md` | Data classification, retention for classes that exist today, structure for personal-data retention pending `Q-009` |
+| `AGENT_PERMISSION_MATRIX.md` | Generated from `policy/action_registry.json` (`D-042`) — never hand-edited |
+
+`D-027` is now **resolved** — all four files it named (`CAPABILITY_REGISTRY.md`, `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`) exist. See `DECISIONS.md` § "`D-027` is now fully discharged."
+
+**`SKILL_SECURITY_POLICY.md` is not `SECURITY_POLICY.md`.** The first (Phase 02) governs which capabilities may be used; the second (Phase 03) governs credentials, incident response, and general security. Neither discharges the other.
 
 ---
 
@@ -334,38 +340,35 @@ From `findings.md`. These are operative, not historical.
 **`CURRENT_PHASE.md` is authoritative. If it disagrees with anything below,
 believe it, not this.**
 
-As of 2026-07-29:
+As of 2026-07-30:
 
-- **Current phase:** 02 — Capability Registry and Skill Foundation. **Gate: CONDITIONAL PASS**, recorded by the Project Owner 2026-07-29. **One condition remains OPEN:** the independent review never ran — it terminated on an account monthly spend limit (`F-02-12`), so `agent_runs/phase-02/REVIEW_REPORT.md` does not exist. Tracked as `R-24`. **Phase 03 may be started by the owner** — an approved CONDITIONAL PASS satisfies its prerequisite — but it will build on Phase 02 work that nobody independent has checked. Routes to close the condition: `agent_runs/phase-02/INDEPENDENT_REVIEW_BLOCKED.md`.
-- **Phase 02 installed, enabled, and authorized nothing** (`D-036`). No capability
-  was invoked. No credential exists. Nothing outward-facing happened.
+- **Current phase:** 03 — Governance, Security, Approval, and Autonomy Policies. **IN PROGRESS**, run `phase-03-2026-07-30-b`. A first attempt (`-a`) was built on a branch predating PR #1's merge and discarded uncommitted once caught (`findings.md` F-03-01). All eight deliverables now exist and pass mechanical validation (`tools/policy_check.py` 13/13; `tools/policy_check_selftest.py` 12/12 negative controls caught). Awaiting independent review disposition and the gate report.
+- **Phase 02 — CONDITIONAL PASS**, recorded by the Project Owner 2026-07-29. **PR #1 merged 2026-07-30**, closing the reviewer's Critical finding. Independent review completed (21 findings, rubric 3.75); four High/Medium findings remain unremediated — tracked as `R-24`, `OPEN`, not Phase 03's to close.
+- **`D-027` is resolved** (2026-07-30): all four files it named (`CAPABILITY_REGISTRY.md`, `SECURITY_POLICY.md`, `APPROVAL_POLICY.md`, `AUTONOMY_POLICY.md`) now exist. This clears the *policy* gate on credential introduction only — the *authority* gate (`OWNER_ONLY`) and the *capability* gate (no connector, no account) both still stand.
 - **The finding that changes how later phases must think:** this project's
   external-access controls govern **credentials it holds**, but the session
   capability surface contains five classes of path that reach external systems
   using **borrowed authority** — the operator's logged-in browser, the operator's
   Claude account, connector grants held in that account, harness-mediated egress,
-  and plugin-held credentials. A control that asks "does this project hold a
-  credential?" cannot see any of them (`F-02-03`, `R-21`). Phase 03's
-  `SECURITY_POLICY.md` must cover credential-free access, not only secrets.
-- **Open questions: 15 of 17 remain** (`Q-001`–`Q-009`, `Q-012`–`Q-017`).
-  `Q-004` is still the only `BLOCKED` item. `Q-014` — who owns the
-  scheduled-execution host — is the most urgent, because leaving it open silently
-  reverses the owner-confirmed `D-019a`.
-- **Risks: 24** (`R-01`–`R-24`). Phase 02 added the Capability-Surface category
-  `R-20`–`R-23`, all `OPEN`.
+  and plugin-held credentials. `SECURITY_POLICY.md` §3 now covers this (`F-02-03`, `R-21`).
+- **Open questions: 14 of 17 remain** (`Q-001`–`Q-009`, `Q-012`–`Q-016`). `Q-017`
+  resolved 2026-07-30 (`D-041`). `Q-004` is still the only `BLOCKED` item. `Q-014`
+  — who owns the scheduled-execution host — is the most urgent, because leaving it
+  open silently reverses the owner-confirmed `D-019a`.
+- **Risks: 24** (`R-01`–`R-24`). `R-01`, `R-02`, `R-13` moved `OPEN` → `MONITORING`
+  this phase as their governing policies were written — none moved to `MITIGATED`,
+  since a documented policy is not yet an enforced control.
 - **Prerequisite gate:** Phase 01 — `PASS`, recorded by the Project Owner
   2026-07-29, no conditions. Evidence: `agent_runs/phase-01/PHASE_GATE_REPORT.md`.
-- **Remote:** private GitHub repo `cronek420/agent-atlas-growth-department`,
-  created by the owner 2026-07-29 (`D-030`). `R-19` is **MITIGATED**. Push at
-  every phase gate — the mirror is only as current as the last push. **The repo
-  must stay private.**
+- **Remote:** private GitHub repo `cronek420/agent-atlas-growth-department`.
+  `R-19` is **MITIGATED**. Push at every phase gate. **The repo must stay private.**
 - **Prerequisite gate:** Phase 00 — `PASS`, recorded by the Project Owner
   2026-07-28, no conditions. Evidence:
   `agent_runs/phase-00/PHASE_GATE_REPORT.md`.
 - **Version control:** Git initialized at the project root, default branch `main`
-  (`D-029`). The private GitHub remote **exists and is live** (`D-030`, executed
-  2026-07-29). Push at every phase gate.
-- **Phases 03–24: not started.** Nothing is connected, deployed, or published by
+  (`D-029`). The private GitHub remote **exists and is live** (`D-030`). Push at
+  every phase gate.
+- **Phases 04–24: not started.** Nothing is connected, deployed, or published by
   this project, and nothing has been authorized. Whether any *pre-existing*
   connector on this machine is authorized against the owner's own accounts is
   `UNRESOLVED` (`Q-012`).

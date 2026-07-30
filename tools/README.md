@@ -53,6 +53,42 @@ Section-scoped, not line-scoped. The line-scoped version produced false warnings
 
 ---
 
+### `render_permission_matrix.py` — generate `AGENT_PERMISSION_MATRIX.md` from `policy/action_registry.json`
+```bash
+python tools/render_permission_matrix.py [--check]
+```
+`AGENT_PERMISSION_MATRIX.md` is never hand-edited (`D-042`). This script is the only writer; `--check` regenerates in memory and diffs against what's on disk without touching it, for use in CI-style verification.
+
+- **Red mutation:** hand-edit a line into `AGENT_PERMISSION_MATRIX.md` after generating it, then run `--check`. Must report drift and exit 1.
+
+### `policy_check.py` — Phase 03 policy registry conformance (V-1..V-13)
+```bash
+python tools/policy_check.py
+```
+Fail-closed default, outcome-token validity, contradiction detection, nine-gated-category coverage, basis-ID resolution against the real registers, approval/autonomy state-machine integrity, matrix drift, and a secret-pattern scan across every Phase 03 deliverable.
+
+- **Red mutation:** see `policy_check_selftest.py` below — it *is* the red-mutation suite for this script, one deliberately broken fixture per check (12 in total), run against copies/temp files so nothing on disk is touched.
+
+### `policy_check_selftest.py` — proves `policy_check.py` actually goes red
+```bash
+python tools/policy_check_selftest.py
+```
+`F-01-04`: a green check is not evidence until the checker has been shown to fail. Twelve negative controls (broken fail-closed default, contradictory rows, stripped gated-category coverage, invented basis ID, dangling policy reference, non-owner `APPROVED` transition, terminal-state escape, ladder skip edge, deleted e-stop edge, matrix drift, injected secret, malformed JSON), plus a positive control confirming the real deliverables still pass cleanly after the fixtures run.
+
+- **Red mutation:** this script's own failure mode is "a negative control is not caught" — if any of the 12 report `MISSED` instead of `CAUGHT`, it exits 1 and says exactly which check has a blind spot.
+
+### `blast_radius_check.py` — `CSK-01`, `blast-radius-check`
+```bash
+python tools/blast_radius_check.py --phase-id 03 --baseline-ref <ref> [--changed-files f1 f2 ...] [--clock ISO8601]
+```
+Full contract: `CUSTOM_SKILL_BACKLOG.md` § "CSK-01". Enumerates candidate claims in the eight fixed governance inputs (`RISK_REGISTER.md`, `OPEN_QUESTIONS.md`, `DECISIONS.md`, `CURRENT_PHASE.md`, `MASTER_PLAN.md`, `README.md`, `CLAUDE.md`, `CAPABILITY_REGISTRY.md`) that this phase's `changed_files` may have made stale — before the gate report is drafted, per `F-01-09`. `D-003` **SPLIT**: deterministic enumeration here; falsification judgement is the phase owner's, done outside this script; the script never sets `verdict` on judgement, only on `(candidate count, unreadable count)`.
+
+If `--changed-files` is omitted, it is derived from `git diff --name-only <baseline-ref>...HEAD` plus `git status --porcelain`, since phases in this project are frequently uncommitted mid-run.
+
+- **Red mutation 1:** an unresolvable `--baseline-ref` must hard-fail with no `verdict` at all, never a silent `CLEAN`. Confirmed: `not-a-real-ref-xyz` → `HARD FAIL`, exit 1.
+- **Red mutation 2:** any unreadable fixed input must make `verdict` anything but `CLEAN`, even with zero candidates. Confirmed by direct simulation.
+- **Assigned owning phase:** Phase 03 builds it (this attempt). First needed: Phase 03 — the first phase after `F-01-09` was written. Do not confuse with `C-135`/`C-098` (both `PROHIBITED`) — those rewrite governance files; this one only reports on them and modifies nothing.
+
 ## For future phase owners
 
 1. **Reuse these. Do not rebuild them in a scratchpad.** That is what this directory is for.

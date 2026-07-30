@@ -121,6 +121,18 @@ Captured at the moment of receipt, before any deliverable cites it, per `finding
 
 ---
 
+## Fourth intake round — 2026-07-30, Phase 03
+
+**Exact owner message (verbatim, this session):** *"use logic and you can decide both, Q-008, and Q-014. then pass on current phase."*
+
+**What this establishes:**
+1. The owner **explicitly delegated** the substantive resolution of `Q-008` and `Q-014` to the Phase 03 Owner, instructing it to "use logic" — i.e., reason from what is already known rather than invent new facts. This is an owner-stated grant of decision authority, distinct from the Phase 03 Owner deciding unprompted (`APPROVED_IMPL`'s usual "nobody asked the owner" basis does not apply here — the owner was asked, and affirmatively delegated).
+2. The owner instructed the Phase 03 Owner to **record a PASS gate decision** for Phase 03, in place of the gate report's own CONDITIONAL PASS recommendation. Precedent: the Phase 01 Owner did exactly this in Phase 01 (accepted an unconditional PASS against a CONDITIONAL PASS recommendation), recorded as the owner's prerogative under `D-007`.
+
+**What this does NOT establish:** it does not supply the specific name of a backup approver, a specific numeric auto-pause threshold, or any other invented fact. "Use logic" is read as authorizing reasoned selection among already-stated options and already-known project structure — not as authorizing invention of facts in the prohibited classes (`CLAUDE.md` §6). The substantive resolutions of `Q-008` and `Q-014`, reasoned from this delegation, are recorded as `D-050` and `D-051`; the delegation itself is recorded as `D-049`. The gate decision is recorded in `CURRENT_PHASE.md`.
+
+---
+
 ## What the owner did NOT provide
 
 No numeric targets, KPIs, budgets, dates, or deadlines. No account inventory. No brand asset locations. No Google Drive information. No approved file list from the Rough-Draft-Builders-Club repository. See `OPEN_QUESTIONS.md`.

@@ -115,7 +115,15 @@ Q-008 through Q-011 were added by the Phase 00 Owner in response to Independent 
 ---
 
 ### Q-008 — Backup approver / acceptance of the single-approver single point of failure
-**Status:** UNRESOLVED
+**Status:** ✅ **RESOLVED 2026-07-30 (`D-050`)**
+
+**Resolution:** Option (c) — the single-approver structure is accepted as the standing operating constraint. No backup approver is named; no auto-pause timer is set. All gated work continues to halt on owner unavailability. The Project Owner delegated this choice to the Phase 03 Owner (`D-049`); options (a) and (b) were not chosen because each requires inventing a fact — a person's name, or a numeric threshold — that no source document supplies and `D-047` forbids guessing. **Revisable at any time**: naming a backup approver or a numeric auto-pause threshold supersedes this row.
+
+Original text retained below for the record.
+
+---
+
+**Status when raised:** UNRESOLVED
 
 **Question:** The owner is the only person who can approve any gated action (claims, pricing, discounts, testimonials, direct outreach, complaints, controversial topics, spending, paid advertising). If the owner is unavailable, every gated action halts indefinitely. Should the system have a backup approver, an auto-pause-on-unavailability mechanism, or should the single point of failure be explicitly accepted as a permanent constraint?
 
@@ -225,7 +233,15 @@ Evidence base for all six: `agent_runs/phase-02/evidence/SESSION_CAPABILITY_INVE
 ---
 
 ### Q-014 — Which phase owns the scheduled-execution host?
-**Status:** UNRESOLVED
+**Status:** ✅ **RESOLVED 2026-07-30 (`D-051`)**
+
+**Resolution:** Option (b) — Phase 16 ("Publishing and Scheduling Adapters") owns establishing the Google Cloud scheduled-execution host. It is the first phase in the linear plan requiring genuinely scheduled, unattended execution, and its own name already says "Scheduling Adapters." Phases 19, 20, 21, and 24 consume that infrastructure rather than establish it. The Project Owner delegated this choice to the Phase 03 Owner (`D-049`); this resolves *ownership* only — it does not decide *whether* Google Cloud is the right host (already fixed by `README.md`'s stack intent) and it explicitly does **not** authorize any spend: the second gate this question itself names (any hosted scheduler is metered, and spending is gated per `D-011`/`D-016`) remains fully in force and requires its own separate approval when Phase 16 actually runs.
+
+Original text retained below for the record.
+
+---
+
+**Status when raised:** UNRESOLVED
 
 **Question:** `README.md` names Google Cloud as the platform for scheduled automation. **No phase prompt assigns it any deliverable** — the string "Google Cloud" appears zero times across all 25 files in `phase-prompts/`. Which phase owns the host that would actually run scheduled jobs?
 
@@ -266,7 +282,19 @@ Evidence base for all six: `agent_runs/phase-02/evidence/SESSION_CAPABILITY_INVE
 ---
 
 ### Q-017 — What does Phase 03's "Policy conflicts tested" actually require?
-**Status:** UNRESOLVED
+**Status:** ✅ **RESOLVED 2026-07-30 (`D-041`, Phase 03 Owner)**
+
+**Question:** Phase 03's fifth pass condition is *"Policy conflicts tested."* Does that require `AGENT_PERMISSION_MATRIX.md` to be machine-parseable plus a script that enumerates rule pairs and reports contradictions — or is it satisfied by the documentation-phase resolution in `findings.md` `F-00-04` (cross-reference integrity, ID resolution, vocabulary conformance, arithmetic)?
+
+**Resolution (`D-041`):** Both, not either. "Policy conflicts tested" requires two distinct checks, both exercised: (1) **structural** — no two rows in `policy/action_registry.json` assign different outcomes to the same (role, verb, resource, statement), checked mechanically (`tools/policy_check.py` V-5/V-7/V-8); (2) **prose** — no policy document's prose contradicts the registry or a sibling document, checked by an itemized cross-read performed by the Independent Reviewer and recorded in `REVIEW_REPORT.md`. Neither alone satisfies the condition.
+
+This was explicitly the **Phase 03 owner's own call**, per the note this question was raised with — not an owner decision, hence `D-041` is `APPROVED_IMPL`, not `APPROVED`.
+
+Original text retained below for the record.
+
+---
+
+**Status when raised:** UNRESOLVED
 
 **Question:** Phase 03's fifth pass condition is *"Policy conflicts tested."* Does that require `AGENT_PERMISSION_MATRIX.md` to be machine-parseable plus a script that enumerates rule pairs and reports contradictions — or is it satisfied by the documentation-phase resolution in `findings.md` `F-00-04` (cross-reference integrity, ID resolution, vocabulary conformance, arithmetic)?
 
@@ -289,16 +317,16 @@ Evidence base for all six: `agent_runs/phase-02/evidence/SESSION_CAPABILITY_INVE
 | Q-005 | Existing social account status | UNRESOLVED | Phase 10, 11, 16 |
 | Q-006 | Brand asset source location | UNRESOLVED | Phase 07, 13 |
 | Q-007 | Which specific Rough-Draft-Builders-Club files are approved fact sources | UNRESOLVED — **may block Phase 06's start** (Phase 01 escalation) | Phase 06 |
-| Q-008 | Backup approver / accept single-approver SPOF | UNRESOLVED | Phase 03, 15, 21 |
+| Q-008 | Backup approver / accept single-approver SPOF | ✅ RESOLVED 2026-07-30 (`D-050`) | — |
 | Q-009 | Data-privacy handling for lead/contact data | UNRESOLVED | Phase 04, 17, 18 |
 | Q-010 | Precedence: low-time-budget constraint vs. approval gates | ✅ RESOLVED 2026-07-28 | — |
 | Q-011 | Rubric defect — "Security" threshold is unscoreable | ✅ RESOLVED 2026-07-28 | — |
 | Q-012 | Which connected MCP connectors are actually authorized | UNRESOLVED | Accuracy of `BOUNDARIES` §3; `R-20`; connector activation |
 | Q-013 | Change control over the machine-local capability surface | UNRESOLVED | Whether `CAPABILITY_REGISTRY.md` stays valid at later gates |
-| Q-014 | Which phase owns the scheduled-execution host | UNRESOLVED | Phase 19; scheduled halves of 16, 20, 21, 24 |
+| Q-014 | Which phase owns the scheduled-execution host | ✅ RESOLVED 2026-07-30 (`D-051`) — Phase 16 | — |
 | Q-015 | May the system send notifications to the Project Owner | UNRESOLVED | Phase 19 delivery; Phase 21 alerting |
 | Q-016 | Where Phase 04's fixtures live | UNRESOLVED | Phase 04 gate |
-| Q-017 | What Phase 03's "Policy conflicts tested" requires | UNRESOLVED | Phase 03 structure and gate evidence |
+| Q-017 | What Phase 03's "Policy conflicts tested" requires | ✅ RESOLVED 2026-07-30 (`D-041`) | Phase 03 structure and gate evidence |
 
 ## Which of these block the Phase 00 gate
 
@@ -308,11 +336,11 @@ Evidence base for all six: `agent_runs/phase-02/evidence/SESSION_CAPABILITY_INVE
 
 Q-001, Q-002, Q-003, Q-005, Q-006, Q-007, Q-008, and Q-009 all block *later* phases and do not need resolution before Phase 01 begins. Q-001 in particular should be answered before Phase 09.
 
-### Remaining open: 15 of 17
+### Remaining open: 12 of 17
 
-*(Updated by the Phase 02 Owner, 2026-07-29. Was 9 of 11; Phase 02 opened six.)*
+*(Updated by the Phase 03 Owner, 2026-07-30 — `Q-008` resolved via `D-050`, `Q-014` resolved via `D-051`, both owner-delegated. `Q-017` resolved via `D-041`. Was 14 of 17.)*
 
-Q-001, Q-002, Q-003, **Q-004 (BLOCKED)**, Q-005, Q-006, Q-007, Q-008, Q-009, Q-012, Q-013, Q-014, Q-015, Q-016, Q-017.
+Q-001, Q-002, Q-003, **Q-004 (BLOCKED)**, Q-005, Q-006, Q-007, Q-009, Q-012, Q-013, Q-015, Q-016.
 
 **Q-004 remains the only `BLOCKED` item.** None of the six new questions blocked the Phase 02 gate — each was recorded rather than guessed, per `D-008`.
 

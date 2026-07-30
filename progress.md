@@ -6,12 +6,27 @@
 |---|---|---|---|
 | 00 | Decision Lock and Scope Control | ✅ Complete | **PASS** — recorded by owner 2026-07-28, no conditions |
 | 01 | Workspace, Repository, and Project Memory | ✅ Complete | **PASS** — recorded by owner 2026-07-29, no conditions |
-| 02 | Capability Registry and Skill Foundation | ✅ Complete 2026-07-29 | **CONDITIONAL PASS** — recorded by owner 2026-07-29. **Condition still open:** independent review never ran (`F-02-12`, `R-24`) |
-| 03–24 | — | Not started | — |
+| 02 | Capability Registry and Skill Foundation | ✅ Complete 2026-07-29 | **CONDITIONAL PASS** — recorded by owner 2026-07-29. PR #1 merged 2026-07-30. Four review findings still unremediated (`R-24`, `OPEN`) |
+| 03 | Governance, Security, Approval, and Autonomy Policies | ✅ Complete 2026-07-30 (run `phase-03-2026-07-30-b`) | Gate report written; recommendation below. First attempt (`-a`) discarded uncommitted — built on a pre-merge branch, see `findings.md` F-03-01 |
+| 04–24 | — | Not started | — |
 
-No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 03 has not been started.** A gate report recommends; only the Project Owner decides.
+No phase may auto-start the next (Architecture Rule 7 / `D-007`). **Phase 04 has not been started.** A gate report recommends; only the Project Owner decides.
 
 **Post-gate (2026-07-29):** the Project Owner created the private GitHub remote (`D-030`). All commits are mirrored off-machine and **`R-19` is now `MITIGATED`** — the data-loss risk that was live through the entirety of Phases 00 and 01 is closed. Ten files asserting the old "local-only" state were reconciled in the same pass, deliberately applying the `F-01-09` lesson.
+
+---
+
+## Phase 03 — Governance, Security, Approval, and Autonomy Policies — 2026-07-30
+
+Run ID `phase-03-2026-07-30-b`. Phase owner: Atlas Orchestrator (Phase 03).
+
+A first attempt (`-a`) was built entirely on `main` at `de2c16c` — before discovering that a complete, real Phase 02 sat unmerged on `claude/phase-02-capability-registry-c04753` (PR #1). That attempt's central premise ("Phase 02 was never executed") was true of the stale branch and false of the project; its invented `D-036`–`D-042` collided with the real register. Caught by the Independent Reviewer, verified independently, escalated to the Project Owner, who chose: merge PR #1, then redo from scratch. Done — `acabca8`. Full account: `findings.md` F-03-01.
+
+Second attempt built `policy/POLICY_CONTRACT.md` + `policy/action_registry.json` (schema 2.0.0) against the real Phase 02 findings (`F-02-02` content-not-path boundaries, `F-02-03` credential-free/borrowed-authority access, `F-02-04` tool-grants-aren't-enforcement, `F-02-05` authorship-not-retrieval trust boundary). Four specialists (Security Architect, Policy Designer, Privacy Reviewer, Marketing Operations Reviewer) wrote the eight policy documents in parallel — all four independently discovered and correctly handled leftover uncommitted files from the discarded first attempt surviving `git reset --hard` (which doesn't delete untracked files). `AGENT_PERMISSION_MATRIX.md` generated from the registry; `tools/policy_check.py` (13 mechanical checks) and `tools/policy_check_selftest.py` (12 negative controls) built and passing. `tools/blast_radius_check.py` (`CSK-01`, assigned to this phase per `CUSTOM_SKILL_BACKLOG.md`) built and run, finding and fixing real staleness in `RISK_REGISTER.md`, `DECISIONS.md`, `CLAUDE.md`, and `docs/PROJECT_BOUNDARIES.md` (`findings.md` F-03-02).
+
+Independent Governance Auditor and Independent Reviewer both ran fresh against the real work (also each finding their own assigned report file was a stale leftover, and correctly overwriting it). Findings addressed: a hardcoded stale run-ID and wrong decision citation in `tools/render_permission_matrix.py`, `Q-017`'s resolution not reflected in `OPEN_QUESTIONS.md`, and the `CLAUDE.md`/`docs/PROJECT_BOUNDARIES.md` staleness above.
+
+Full detail: `agent_runs/phase-03/PHASE_GATE_REPORT.md`.
 
 ---
 

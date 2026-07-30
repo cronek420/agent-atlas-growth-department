@@ -1,10 +1,35 @@
 # Current Phase
 
-**Phase number:** 02
-**Phase name:** Capability Registry and Skill Foundation
-**Status:** ✅ **GATE DECISION RECORDED — CONDITIONAL PASS** (Project Owner, 2026-07-29)
-**Outstanding condition:** independent review — ✅ **DISCHARGED 2026-07-29** (`agent_runs/phase-02/REVIEW_REPORT.md`). **`R-24` stays OPEN** until its 21 findings are addressed or explicitly accepted, and until PR #1 is merged — the reviewer's Critical finding is that `main` still carries none of Phase 02
-**Last updated:** 2026-07-29
+**Phase number:** 03
+**Phase name:** Governance, Security, Approval, and Autonomy Policies
+**Status:** ✅ **GATE DECISION RECORDED — PASS** (Project Owner, 2026-07-30)
+**Last updated:** 2026-07-30
+
+## ✅ Gate decision — PASS
+
+**Recorded by the Project Owner on 2026-07-30**, in this session, against the gate report's own recommendation of CONDITIONAL PASS. Precedent for an owner overriding a stricter recommendation: Phase 01, where the owner was shown CONDITIONAL PASS and recorded an unconditional PASS — the owner's prerogative under `D-007`, recorded as given, not re-argued.
+
+**The gate report's reasoning stands and is not erased by this decision:** `R-24` (four unremediated High/Medium findings from Phase 02's own independent review) remains `OPEN` and is carried forward, unresolved, into Phase 04 and beyond. That risk is real regardless of Phase 03's own gate status — it is the Project Owner's or a resumed Phase 02 owner's to close, on their own timeline, not gated on any later phase.
+
+**Also decided in this session, by explicit owner delegation ("use logic and you can decide"):**
+- **`Q-008`** (backup approver / owner unavailability) — resolved `D-050`: the single-approver structure stands as the operating default, no name or number invented. Revisable at any time.
+- **`Q-014`** (scheduled-execution host owner) — resolved `D-051`: Phase 16 owns establishing it. Spending on it remains separately gated.
+
+Full record of the delegation itself: `INTAKE_RECORD.md` § "Fourth intake round." Full reasoning for both resolutions: `DECISIONS.md` `D-049`–`D-051`.
+
+**Phase 03's own work — evidence, unchanged by the override:** all 8 deliverables complete, 13/13 mechanical checks pass, 12/12 negative controls caught, two independent reviews found no fabrication, no invented facts, no secrets, no boundary violations. Full report: `agent_runs/phase-03/PHASE_GATE_REPORT.md`.
+
+**Phase 04 may be started by the owner.** Nothing has been started automatically (`D-007`). Not yet committed or pushed — that remains an owner-timed action per this project's practice, though nothing here blocks it.
+
+---
+
+## 2026-07-30 update — PR #1 merged; Phase 03 underway
+
+**`main` now contains Phase 02.** PR #1 (`claude/phase-02-capability-registry-c04753`) was merged 2026-07-30, commit `acabca8` — closing the Critical finding the Phase 02 reviewer raised below (*"any session opened on `main` loads a `CLAUDE.md` stating Phase 02 never happened"*). This merge happened as part of Phase 03's own kickoff: a first Phase 03 attempt was built on the stale, pre-merge `main`, invented decision IDs colliding with the real `D-036`–`D-040`, and was discarded uncommitted once caught. Full account: `findings.md` `F-03-01`; `task_plan.md` § "Why `-b`".
+
+**`R-24` (below) is now partially addressed** — the merge half of its closing condition is done. **The four remaining High/Medium review findings are not addressed**, and closing them is not Phase 03's business; it is either the Project Owner's or a resumed Phase 02 owner's. Phase 03 proceeds with `R-24` open and disclosed, not silently absorbed.
+
+**Below this point is the record as the real Phase 02 Owner left it on 2026-07-29** — preserved for the audit trail, not rewritten:
 
 ---
 

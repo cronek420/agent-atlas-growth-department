@@ -41,8 +41,8 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 
 | ID | Description | Likelihood | Impact | Basis | Mitigation (planned) | Owner | Status |
 |---|---|---|---|---|---|---|---|
-| R-01 | Owner is a solo operator with a low time budget. The system design routes many actions through human approval (claims, pricing, discounts, testimonials, direct outreach, complaints, controversial topics, spending, paid advertising — per README success criteria). If approval volume exceeds available review time, an approval queue backlog forms, stalling content/outreach and creating pressure to bypass gates. | High | High | CONFIRMED (owner stated low time budget; README lists the approval-gated action categories) | Phase 15 (Approval Queue and Human Review Workflow) must design batching, digestible review packets, and explicit queue-age limits sized to a low-time-budget solo operator, not a team. "Approval throughput vs. owner availability" is recorded as an explicit constraint carried into Phase 15 sizing decisions. Directly related to `OPEN_QUESTIONS.md` **Q-010**, which asks the owner to confirm the precedence between the low-time-budget constraint (D-019) and the approval gates (D-011). | Project Owner (Q-010); Phase 15 Owner to design | OPEN |
-| R-02 | Single point of failure: the solo operator is the only approver for every gated action category. Their unavailability (illness, travel, overload) halts all publishing, outreach, and spend decisions system-wide, with no documented backup approver or escalation path. | Medium | High | CONFIRMED (owner is sole operator; README mandates human approval for the listed categories with no alternate-approver mechanism described) | Now tracked as an owner decision in `OPEN_QUESTIONS.md` **Q-008**, which asks the owner to choose between naming a backup approver, requiring auto-pause on unavailability, or explicitly accepting the single point of failure. Phase 03 (Governance/Approval Policies) and Phase 21 (Alerts/Incident Response) implement whichever is chosen. *(Cross-link added per Reviewer Finding 6 — this was flagged UNRESOLVED here but appeared in no owner-facing question.)* | Project Owner (to decide, Q-008); Phase 03 / Phase 21 Owner (to implement) | OPEN |
+| R-01 | Owner is a solo operator with a low time budget. The system design routes many actions through human approval (claims, pricing, discounts, testimonials, direct outreach, complaints, controversial topics, spending, paid advertising — per README success criteria). If approval volume exceeds available review time, an approval queue backlog forms, stalling content/outreach and creating pressure to bypass gates. | High | High | CONFIRMED (owner stated low time budget; README lists the approval-gated action categories) | `APPROVAL_POLICY.md` (Phase 03) defines a request-packet format designed for fast review and permits batching/digests without waiving per-artifact binding. Phase 15 still sizes actual queue-age limits. `Q-010` (precedence) resolved: gates always win (`D-020`). | Phase 15 Owner (to size queue limits) | MONITORING |
+| R-02 | Single point of failure: the solo operator is the only approver for every gated action category. Their unavailability (illness, travel, overload) halts all publishing, outreach, and spend decisions system-wide, with no documented backup approver or escalation path. | Medium | High | CONFIRMED (owner is sole operator; README mandates human approval for the listed categories with no alternate-approver mechanism described) | **Resolved 2026-07-30 (`Q-008`, `D-050`):** the single-approver structure is accepted as the standing constraint — no backup approver, no auto-pause timer, all gated work halts on unavailability. Owner-delegated choice, not silently defaulted; revisable at any time by naming a person or a threshold. `APPROVAL_POLICY.md` and `AUTONOMY_POLICY.md` (Phase 03) implement this. | Phase 21 Owner (implement halt/escalation behavior against the resolved policy) | MONITORING |
 | R-03 | Reviewer/approver fatigue from a 25-phase linear build plan plus ongoing operational approvals could lead to superficial ("rubber-stamp") reviews, undermining the human-approval safety mechanism the whole architecture relies on (Rule 6: independent review; Rule 10: capability autonomy ladder). | Medium | High | CONFIRMED (25-phase plan in MASTER_LINEAR_BUILD_PLAN.md; README architecture rule 6 requires independent review every phase; solo operator is the only available human) | Keep phase-gate reports and approval packets short and decision-focused; consider (in a later phase) minimum-information review templates so approvals are fast without being shallow. No implementation in Phase 00. | Phase Owner (each phase) | OPEN |
 
 ## 2. Platform / Account Risks
@@ -73,8 +73,8 @@ No risk below is marked MITIGATED, because no phase past 00 has executed and no 
 
 | ID | Description | Likelihood | Impact | Basis | Mitigation (planned) | Owner | Status |
 |---|---|---|---|---|---|---|---|
-| R-13 | Secrets or credentials (API keys, platform tokens) could be committed to the repository or exposed in logs once integrations begin, especially given many future phases (10, 16, 17, 18) require external API access. | Low (pre-launch; no credentials exist yet) | Critical (if realized) | CONFIRMED — `user-guide/USER_INSTRUCTIONS.md` ("Never paste secrets into prompts") explicitly prescribes `.env` for local development, Google Secret Manager for production, and `.env.example` with placeholder names only; the Phase 00 mandate states "Never expose secrets." *(Source corrected per Reviewer Finding 13: originally miscited to README, which contains no such content, and used "implies" under a CONFIRMED label.)* | No SECURITY_POLICY.md exists yet in this repository as of Phase 00 — now tracked as `DECISIONS.md` D-027. An explicit secrets-handling policy (`.env.example` pattern, `.gitignore` rules, no secrets in Markdown/logs) must exist before any credential is introduced in Phase 02 (Capability Registry) or later. | Phase 03 Owner (future) | OPEN |
-| R-14 | ~~Repository does not yet exist under version control~~ **UPDATED 2026-07-29:** a Git repository exists on `main` with an authorship trail, and a **private** GitHub remote now provides account-level access control. **What remains open:** no branch protection is configured (`main` accepts force-pushes — one was used to reconcile the auto-init stub), and no access-control policy exists to govern the repo. Distinct from R-19's data-loss framing. | Low | Medium | CONFIRMED (remote exists, `private=true`; no branch-protection ruleset configured) | **Partially mitigated.** `D-029` created the repository, `D-030` the private remote. **Not closed:** branch protection on `main` is unconfigured, and Phase 03 owns the access-control policy (`AGENT_PERMISSION_MATRIX.md`, `SECURITY_POLICY.md`). Single-approver SPOF (`Q-008`) also bears on who may approve changes. | Phase 03 Owner (policy); Project Owner (branch protection) | MONITORING |
+| R-13 | Secrets or credentials (API keys, platform tokens) could be committed to the repository or exposed in logs once integrations begin, especially given many future phases (10, 16, 17, 18) require external API access. | Low (pre-launch; no credentials exist yet) | Critical (if realized) | CONFIRMED — `user-guide/USER_INSTRUCTIONS.md` ("Never paste secrets into prompts") explicitly prescribes `.env` for local development, Google Secret Manager for production, and `.env.example` with placeholder names only; the Phase 00 mandate states "Never expose secrets." *(Source corrected per Reviewer Finding 13: originally miscited to README, which contains no such content, and used "implies" under a CONFIRMED label.)* | **Phase 03 update (2026-07-30, via `tools/blast_radius_check.py`): `SECURITY_POLICY.md` now exists** (`D-046`), covering the secret lifecycle, incident response, and — new this phase — credential-free/borrowed-authority access (`F-02-03`). This is a documented control, not an enforced one: no code rejects a committed secret, and `SKILL_SECURITY_POLICY.md`'s deny-by-default rules govern which capabilities may be used but do not themselves scan for secrets. Downgraded from "no policy at all" to "policy exists, unenforced." | Phase 03 Owner (policy — done); unassigned (automated secret-scanning enforcement) | MONITORING |
+| R-14 | ~~Repository does not yet exist under version control~~ **UPDATED 2026-07-29:** a Git repository exists on `main` with an authorship trail, and a **private** GitHub remote now provides account-level access control. **What remains open:** no branch protection is configured (`main` accepts force-pushes — one was used to reconcile the auto-init stub), and no access-control policy exists to govern the repo. Distinct from R-19's data-loss framing. | Low | Medium | CONFIRMED (remote exists, `private=true`; no branch-protection ruleset configured) | **Partially mitigated.** `D-029` created the repository, `D-030` the private remote. **Phase 03 update (2026-07-30): the access-control policy now exists** — `SECURITY_POLICY.md` states the private-repo requirement and names branch protection as an open owner action; `AGENT_PERMISSION_MATRIX.md` is generated from `policy/action_registry.json` (`D-042`) and governs force-push as `OWNER_ONLY`. **Still not closed:** branch protection on `main` remains unconfigured — an owner action, not a documentation gap. Single-approver SPOF (`Q-008`) also bears on who may approve changes. | Project Owner (branch protection — the only remaining action) | MONITORING |
 
 ## 6. Process Risks
 
@@ -114,16 +114,16 @@ New category. Phase 00 and Phase 01 assessed risk in a project with no capabilit
 
 | Category | Open | Monitoring | Mitigated | Accepted |
 |---|---|---|---|---|
-| Solo-Operator Bandwidth | 3 | 0 | 0 | 0 |
+| Solo-Operator Bandwidth | 1 | 2 | 0 | 0 |
 | Platform/Account | 2 | 1 | 0 | 0 |
 | Automation/LLM | 1 | 2 | 0 | 0 |
 | Compliance | 1 | 1 | 0 | 1 |
-| Security | 1 | 1 | 0 | 0 |
+| Security | 0 | 2 | 0 | 0 |
 | Process | 1 | 0 | 1 | 0 |
 | Scope/Dependency | 1 | 1 | 0 | 0 |
 | Data-Loss | 0 | 0 | 1 | 0 |
 | **Capability-Surface** *(added Phase 02)* | **5** | **0** | **0** | **0** |
-| **Total** | **15** | **6** | **2** | **1** |
+| **Total** | **12** | **9** | **2** | **1** |
 
 Total = 24, matching R-01 through R-24. *(Recount 2026-07-29 by the Phase 02 Owner: was 19 across eight categories; Phase 02 added the Capability-Surface category with `R-20`–`R-23`, then `R-24` when the gate decision was recorded — all five OPEN. No prior risk's status was changed by Phase 02.)* *(Corrected by the Phase 00 Owner per Independent Reviewer Finding 11: Compliance Monitoring was overstated as 2 — R-10 is MONITORING, R-11 is ACCEPTED, R-12 is OPEN — which made the grand total sum to 20 against only 19 risks.)*
 
@@ -135,6 +135,23 @@ Total = 24, matching R-01 through R-24. *(Recount 2026-07-29 by the Phase 02 Own
 | `R-14` Security | OPEN | **MONITORING** | Account-level access control now exists via the private remote; branch protection and the Phase 03 access-control policy do not |
 
 Totals move `12/5/1/1` → `10/6/2/1`, still summing to 19. **`R-19` is the first risk this project has actually closed by building the control rather than by deciding not to do the risky thing.**
+
+**Recount 2026-07-30 (Phase 03, via `tools/blast_radius_check.py` — CSK-01).** One transition, driven by `SECURITY_POLICY.md` now existing (`D-046`):
+
+| Risk | Was | Now | Why |
+|---|---|---|---|
+| `R-13` Security | OPEN | **MONITORING** | `SECURITY_POLICY.md` now exists — a documented control, not yet an enforced one |
+
+No risk moved to `MITIGATED` — a documented, unenforced policy is not a proven control, and this register reserves `MITIGATED` for controls that already function. Totals moved `15/6/2/1` → `14/7/2/1`, still summing to 24.
+
+**Recount 2026-07-30 (Phase 03, `Q-008` resolved via owner-delegated `D-050`).** One further transition:
+
+| Risk | Was | Now | Why |
+|---|---|---|---|
+| `R-01` Solo-Operator Bandwidth | OPEN | **MONITORING** | `APPROVAL_POLICY.md` defines a fast-review request-packet format; `Q-010` precedence already resolved (gates always win) |
+| `R-02` Solo-Operator Bandwidth | OPEN | **MONITORING** | `Q-008` resolved — single-approver structure accepted as the standing constraint, not left drifting; `APPROVAL_POLICY.md`/`AUTONOMY_POLICY.md` implement it |
+
+Totals moved `14/7/2/1` → `12/9/2/1`, still summing to 24.
 
 ## Notes on classification discipline
 

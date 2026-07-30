@@ -2,6 +2,47 @@
 
 Running log of material findings across phases. Newest phase first.
 
+## Phase 03 — Governance, Security, Approval, and Autonomy Policies (2026-07-30)
+
+### F-03-02 — `tools/blast_radius_check.py` (`CSK-01`) found real staleness on its first run, including one item outside Phase 03's authority to fix
+
+Ran per `CUSTOM_SKILL_BACKLOG.md`'s contract, before this gate report was drafted, against `baseline_ref acabca8` (the PR #1 merge commit). Result: `verdict: REVIEW_REQUIRED`, 8 checked, 0 unreadable, 18 raw candidate lines collapsing to 8 unique (file, line) pairs after deduplication. Every candidate dispositioned below, including the rejections, per the skill's negative contract.
+
+| # | Location | Disposition | Action taken |
+|---|---|---|---|
+| 1 | `RISK_REGISTER.md:76` (`R-13`) | **Confirmed stale** — said no `SECURITY_POLICY.md` existed | Updated; `R-13` moved `OPEN` → `MONITORING` |
+| 2 | `RISK_REGISTER.md:77` (`R-14`) | **Confirmed stale** — said Phase 03's access-control policy did not exist | Updated to reflect `SECURITY_POLICY.md`/`AGENT_PERMISSION_MATRIX.md` now exist; branch protection still named as the one remaining owner action |
+| 3 | `DECISIONS.md:55` (`D-027`) | **Confirmed stale** — the row's own tracking note said it "stays `UNRESOLVED` until Phase 03 closes the remaining three" | Its extension section updated in place (append-only convention preserved — the original `D-027` row is untouched); all four named files now marked delivered, `D-027` recorded resolved |
+| 4 | `DECISIONS.md:87` (`D-034`) | **False positive** — matched because `MASTER_PLAN.md` (a changed file) is named nearby, but `D-034`'s own claim about `MASTER_PLAN.md`'s role is still true | No action |
+| 5 | `CURRENT_PHASE.md:10` | **Not stale** — this is this phase's own annotation about the PR #1 merge, already accurate | No action |
+| 6 | `CURRENT_PHASE.md:28` | **Not stale** — intentionally preserved historical record of the Phase 02 Owner's Critical finding, explicitly caveated at the top of the file as "the record as the real Phase 02 Owner left it... preserved for the audit trail, not rewritten" | No action |
+| 7 | `MASTER_PLAN.md:87` (Phase 22 row) | **False positive** — matched because `BUDGET_POLICY.md` (a changed file) is named nearby; Phase 22 genuinely is `NOT STARTED` and unrelated to Phase 03's work | No action |
+| 8 | `CAPABILITY_REGISTRY.md:168` (`C-017`) | **Confirmed stale, but not this phase's to fix.** States "`AUTONOMY_POLICY.md` and `SECURITY_POLICY.md` are Phase 03 deliverables that do not exist" — both now exist. `CAPABILITY_REGISTRY.md` is a Phase 02 deliverable; `policy/action_registry.json` `ACT-W15` denies Phase 03 write access to it for exactly this reason (a later phase escalates a prior phase's stale entry, it does not silently correct it under its own authority). **Escalated here instead.** | **No file edited.** Recorded as an open item for the Project Owner or a resumed Phase 02 to correct `C-017`'s note once `AUTONOMY_POLICY.md`/`SECURITY_POLICY.md` exist — which, as of this phase, they do |
+
+**Why this is worth recording as its own finding, not folded into F-03-01.** This is the first real, contested exercise of `CSK-01` since it was specified — and it immediately produced a case (#8) where the *correct* action was to escalate rather than fix, testing the negative contract's "never substitute for the phase owner's judgement" clause against a genuine instance rather than a hypothetical. It held.
+
+**Addendum, 2026-07-30 (post-independent-review).** The Independent Reviewer found `CLAUDE.md` itself still asserted `SECURITY_POLICY.md`/`APPROVAL_POLICY.md`/`AUTONOMY_POLICY.md` as "still not existing," and `docs/PROJECT_BOUNDARIES.md` carried two similarly stale lines (Secret Manager row; personal-data section) — both missed by this run's `blast_radius_check.py` pass because (a) `CLAUDE.md`'s gerund phrasing ("still not existing") did not match the tool's negation-pattern list, a real regex gap now fixed (added `not existing` / `still not`), and (b) `docs/PROJECT_BOUNDARIES.md` is not in `CSK-01`'s fixed-input list at all — it is a `docs/` file and the contract names only the eight root-level governance files. Both were fixed directly (not through the tool). Re-run after the fix: `CLAUDE.md` no longer surfaces as a candidate; `docs/PROJECT_BOUNDARIES.md` remains structurally out of `CSK-01`'s scope and its staleness had to be caught by the Independent Reviewer's own read, exactly as designed — mechanical checks are not a substitute for review (`tools/README.md` point 5). One new false-positive candidate appeared on re-run (`DECISIONS.md:60`, `D-026`) — matched on "still not" near an unrelated changed-file mention; `D-026`/`Q-007` genuinely remains unresolved, no action taken.
+
+**Transferable lesson for a future `CSK-01` revision:** its fixed-input list should arguably include `docs/PROJECT_BOUNDARIES.md`, since it is exactly the kind of governance file a phase's own changes can falsify. Not added this phase — `CUSTOM_SKILL_BACKLOG.md`'s contract names eight specific files, and widening a just-built tool's scope on its first real run, under time pressure, is how scope drift happens. Flagged here for whichever phase next revises `CSK-01`.
+
+### F-03-01 — A first Phase 03 attempt was built on a branch that predated the real Phase 02, and was discarded before anything was committed
+
+**Read this before trusting anything else Phase 03 produced.**
+
+A Phase 03 attempt (`phase-03-2026-07-30-a`) ran to near-completion — eight policy documents, `policy/action_registry.json`, a generated `AGENT_PERMISSION_MATRIX.md`, a self-tested deterministic checker (`tools/policy_check.py`, 13/13 mechanical checks, 12/12 negative controls caught) — entirely on `main`/this branch at commit `de2c16c`, the tip right after Phase 01's gate. Its central premise, stated as a finding (`F-03-01` in that draft) and recorded as `D-036` in that draft's `DECISIONS.md`, was: **"Phase 02 was never executed."**
+
+That was true of the branch. It was false of the project.
+
+A separate branch, `claude/phase-02-capability-registry-c04753`, held a complete, real Phase 02: all six required deliverables, five specialist handoffs, an independent review (21 findings, rubric 3.75), and a Project Owner CONDITIONAL PASS recorded 2026-07-29 — all sitting in **PR #1**, opened 2026-07-29, never merged. The Phase 02 gate report's own Critical finding had predicted this exact failure mode verbatim: *"Any session opened on `main` loads a `CLAUDE.md` stating Phase 02 never happened... PR #1 must be merged."* It happened to Phase 02's own reviewer, and then it happened to this phase.
+
+**Consequence for the discarded draft:** its invented `D-036`–`D-042` collided with the real `D-036`–`D-040` (which cover installing nothing, the use-disposition vocabulary, the `NOT_PRODUCTION_FACING` sentinel, the registry's snapshot-dependence, and — separately — an owner-stated "Standing Operating Grant"). Its `AGENT_PERMISSION_MATRIX.md` treated every runtime-agent capability as wholesale `UNRESOLVED` when a real 141-row `CAPABILITY_REGISTRY.md` with real dispositions already existed one merge away. Its `SECURITY_POLICY.md` never addressed credential-free/borrowed-authority access (`F-02-03`) or the authorship-not-retrieval trust boundary (`F-02-05`), both of which the real Phase 02 had already identified as required Phase 03 inputs.
+
+**How it was caught.** The Independent Reviewer running against the discarded draft ran `git log --all`, found the second branch, and traced it to an open PR — the one piece of due diligence the draft's own Phase Owner had skipped. Verified independently before acting on it (`git log --all --oneline --graph`, `gh pr list --state all`, `gh pr view 1`, `git merge-base --is-ancestor`). Escalated to the Project Owner rather than silently reconciled, per the standing rule that an agent may not decide how to merge diverging project histories on its own authority.
+
+**Resolution, by explicit Project Owner choice:** merge PR #1 first, then redo Phase 03 from scratch. `gh pr merge 1 --merge` (2026-07-30, commit `acabca8`); this worktree's branch — confirmed via `git ls-remote` to have never been pushed anywhere — was reset to the new `main` with `git reset --hard origin/main`, discarding the uncommitted draft entirely. Nothing shared or pushed was lost; the only cost was the wall-clock time of the first attempt.
+
+**Transferable lesson, sharper than any prior version of it in this project's history.** `F-00-07` says do not parallelize dependent outputs *within* a phase. This is the same failure at the scale of an entire phase: **a phase can silently depend on work sitting on a branch it never looked for.** Before trusting "Phase X was never started" or "Phase X's deliverables don't exist" as a premise for an entire build, check `git log --all`, `git branch -a`, and `gh pr list --state all` — not just the branch you happen to be on. A stale `main` and a stale working branch will agree with each other and both be wrong.
+
 ## Phase 02 — Capability Registry and Skill Foundation (2026-07-29)
 
 ### F-02-13 — The review ran on the second attempt and found 21 defects, including one the phase never looked for

@@ -172,7 +172,7 @@ determine it without invoking the connector, which §8 step 4 forbids — see
 |---|---|---|---|
 | Google Drive / Docs / Sheets | `NOT CONNECTED` — and `BLOCKED` on `Q-004` (no folder location or access confirmed) | 05 (control center); consumed by 15, 19 | Creating folders or files, requesting access, assuming a folder exists, treating any Doc/Sheet as a source of truth (`D-002`) |
 | Google Cloud (scheduled automation) | `NOT CONNECTED` | **UNRESOLVED** — anticipated by `README.md`; no phase prompt names it as a deliverable owner | Creating projects, enabling APIs, deploying jobs, incurring cost |
-| Google Secret Manager | `NOT CONNECTED` | Implied by Phase 03's `SECURITY_POLICY.md` (`D-027`) | Storing or retrieving any secret. **No `SECURITY_POLICY.md` exists yet; none may be introduced before it does** |
+| Google Secret Manager | `NOT CONNECTED` | `SECURITY_POLICY.md` now exists (`D-046`) | Storing or retrieving any secret. **The policy precondition is satisfied — this authorizes nothing else.** No Google Cloud project, no `gcloud` SDK, no credential exists to store. Obtaining any credential remains `OWNER_ONLY` |
 | GitHub (private remote) | **`CONNECTED` (2026-07-29)** — `cronek420/agent-atlas-growth-department`, visibility **private**, `origin` tracking `main` (`D-029`, `D-030`) | 01 — created by the **Project Owner**, as required | **Making the repository public** — it must stay private (`Q-009` unresolved, business strategy). Force-pushing or rewriting shared history without explicit owner approval. Adding collaborators. Creating any *other* repository. Enabling Actions, Pages, or any integration. Routine `push`/`pull` of committed project work is permitted; nothing else about the GitHub account is |
 | Stripe | `NOT CONNECTED` | 18 — **read-only** analytics/revenue adapters | Any write, charge, refund, subscription change, or key handling. Read-only is the ceiling, and it is not authorized yet |
 | Facebook | `NOT CONNECTED` — **`CANDIDATE ONLY`** | 10 selects; 11 prepares; 16 publishes | Account creation, login, posting, messaging, ads. Not a selected platform (`D-017`, `D-018`, `Q-002`) |
@@ -266,8 +266,11 @@ Every production-facing capability progresses
 
 - **No lead, contact, or personal data may be collected, imported, or stored**
   until `Q-009` (data-privacy handling: storage, retention, deletion,
-  jurisdiction) is resolved by the owner. `R-12` flags this; no data-retention
-  policy exists — `DATA_RETENTION_POLICY.md` is a Phase 03 deliverable.
+  jurisdiction) is resolved by the owner. `R-12` flags this. **`DATA_RETENTION_POLICY.md`
+  now exists** (Phase 03, 2026-07-30) and classifies data and defines retention for
+  classes that exist today; personal-data retention stays structurally defined
+  with values `UNRESOLVED` pending `Q-009` — the policy's existence does not
+  resolve `Q-009` or authorize collection.
 - `data/private/`, `data/leads/`, and `data/contacts/` are **pre-emptively
   git-ignored**. That is a backstop against accidental commit, **not** permission
   to create them.
@@ -276,10 +279,12 @@ Every production-facing capability progresses
   even realistic-looking fake ones; production secrets belong in Google Secret
   Manager. Never place a secret in Markdown, Google Docs, Google Sheets, GitHub,
   screenshots, or chat (`user-guide/USER_INSTRUCTIONS.md`).
-- **No credential may be introduced into this project before a
-  `SECURITY_POLICY.md` exists** (`D-027`, `UNRESOLVED`; Phase 03 owns it, and
-  Phase 01 explicitly does not author it — `D-035`). A phase that needs a
-  credential first is blocked and must say so.
+- **`SECURITY_POLICY.md` now exists** (Phase 03, `D-046`), satisfying the
+  file-existence precondition `D-027` named. **A credential may still not be
+  introduced**: no Google Cloud project, no Secret Manager connection, and
+  obtaining any credential remains `OWNER_ONLY` (`policy/action_registry.json`
+  `ACT-W08`). The gate that cleared was the *policy* gate; the *authority* and
+  *capability* gates stand.
 - Do not compile personal information across sources. Do not place personal data
   in URLs, query strings, filenames, or commit messages.
 
