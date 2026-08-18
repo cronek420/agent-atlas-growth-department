@@ -1,0 +1,40 @@
+name: Agent Atlas Assurance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-assurance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile deterministic controls
+        run: python -m compileall -q tools
+
+      - name: Policy regression checks
+        run: python tools/policy_check.py
+
+      - name: Policy negative controls
+        run: python tools/policy_check_selftest.py
+
+      - name: Decision ID integrity
+        run: python tools/idcheck.py
+
+      - name: Contract integrity
+        run: python tools/contractcheck.py
+
+      - name: Registry integrity
+        run: python tools/regcheck.py
