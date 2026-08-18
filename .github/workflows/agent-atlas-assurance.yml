@@ -30,11 +30,27 @@ jobs:
       - name: Policy negative controls
         run: python tools/policy_check_selftest.py
 
-      - name: Decision ID integrity
-        run: python tools/idcheck.py
+      - name: Decision and reference integrity
+        run: >-
+          python tools/idcheck.py .
+          AGENTS.md
+          CURRENT_PHASE.md
+          MASTER_PLAN.md
+          APPROVAL_POLICY.md
+          AUTONOMY_POLICY.md
+          BUDGET_POLICY.md
+          SECURITY_POLICY.md
+          PUBLISHING_POLICY.md
+          MESSAGING_POLICY.md
+          DATA_RETENTION_POLICY.md
+          CUSTOM_SKILL_BACKLOG.md
+          SKILL_TEST_PLAN.md
 
       - name: Contract integrity
-        run: python tools/contractcheck.py
+        run: python tools/contractcheck.py CUSTOM_SKILL_BACKLOG.md SKILL_TEST_PLAN.md
 
       - name: Registry integrity
-        run: python tools/regcheck.py
+        run: python tools/regcheck.py CAPABILITY_REGISTRY.md
+
+      - name: Permission matrix reproducibility
+        run: python tools/render_permission_matrix.py --check
